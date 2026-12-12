@@ -1,0 +1,60 @@
+# I don't have GOTY and i must HYAA!
+
+[![CI](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml/badge.svg)](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml)
+[**Baixar a última versão**](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/releases/latest/download/hyaa.zip)
+
+O júri deu o GOTY de 2026 a uma dupla de pilotos. A raposa pediu uma revanche. Tem 60 segundos, um arco e um campo cheio de alvos de papelão.
+
+![Raposa arqueira mirando em três alvos, com um castelo ao fundo](docs/menu.png)
+
+## Como jogar
+
+Extraia `hyaa.zip` e abra `index.html` em um navegador com WebGL 2. O jogo funciona offline e guarda seu recorde no navegador quando o armazenamento local está disponível.
+
+| Ação | Controle |
+| --- | --- |
+| Mirar e disparar | Clique ou toque no alvo |
+| Jogar pelo teclado | Setas para mirar e espaço para disparar |
+| Pausar e continuar | Esc ou botão de pausa |
+
+Acerte a figura para ganhar 100 pontos ou o centro dourado para ganhar 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro interrompe a sequência.
+
+## Desenvolvimento
+
+Use Node.js 24 e npm. Para iniciar o servidor de desenvolvimento, execute na raiz do projeto
+
+```sh
+npm ci
+npm run dev
+```
+
+- `npm test` executa os testes das regras de pontuação e da mira.
+- `npm run build` gera `dist/index.html` com modelos, ilustrações, fontes, sons e licenças incorporados.
+- `npm run preview` serve a versão compilada via HTTP.
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `index.html` | Interface, logotipo e ícones |
+| `src/main.js` | Telas, controles e cronômetro |
+| `src/game/` | Regras da partida, câmera, movimento e detecção dos acertos |
+| `src/art/` | Modelos em Three.js e ilustrações SVG |
+| `src/ui/` | Estilos, animações de acerto e sons sintetizados com Web Audio |
+| `test/` | Testes com o executor nativo do Node.js |
+| `.github/workflows/ci.yml` | Validação e publicação das releases |
+
+## Versões e releases
+
+Cada pull request e push em `main` passa pelos testes e pelo build no [GitHub Actions](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions). Tags no formato `vMAJOR.MINOR.PATCH` também publicam uma release com `hyaa.zip` após as verificações.
+
+Para lançar uma correção a partir da `main` atualizada e sem alterações pendentes, execute
+
+```sh
+npm version patch
+git push origin main --follow-tags
+```
+
+## Créditos
+
+Projeto de portfólio gratuito, educacional e sem fins lucrativos. O resultado da premiação faz parte da piada. A inspiração vem do minigame de tiro ao alvo de *The Legend of Zelda: Ocarina of Time* e da rivalidade imaginária com *Grand Theft Auto VI*. As franquias pertencem aos respectivos titulares. Este projeto é independente.
+
+A raposa, a dupla de pilotos, as ilustrações e o cenário foram criados para este jogo. Os modelos são gerados por código, sem arquivos de outras franquias. A renderização usa [Three.js](https://threejs.org/) (MIT). [Lilita One](https://fontsource.org/fonts/lilita-one) e [Nunito Sans](https://fontsource.org/fonts/nunito-sans) são distribuídas pelo Fontsource sob a SIL Open Font License 1.1.
