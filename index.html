@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132d40">
+  <title>I don't have GOTY and i must HYAA!</title>
+  <link rel="icon" href="/src/art/icon.svg?inline">
+  <link rel="stylesheet" href="/src/ui/style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="trophy" viewBox="0 0 48 48">
+      <path d="M13 10H4q0 16 14 16m17-16h9q0 16-14 16" fill="none" stroke="#ffbe18" stroke-width="4"/>
+      <path fill="#ff9e15" d="M21 26h6v8l7 4v4H14v-4l7-4z"/>
+      <path fill="#ffdf38" d="M10 5h28q-1 25-14 25T10 5"/>
+      <path fill="#ffa214" d="M24 30Q34 26 33 5h5q-2 25-14 25"/>
+      <path stroke="#fff9a6" stroke-width="4" stroke-linecap="round" d="M10 5h28M15 10l1 6"/>
+      <path fill="#ff9a00" d="m25 10 2 5 5 1-4 3 1 6-5-3-4 2 1-5-3-4h5z"/>
+      <path stroke="#ffe86b" stroke-width="4" stroke-linecap="round" d="M14 41h20"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 32 32"><path d="M5 5Q5 0 10 3L29 14Q32 16 29 18L10 29Q5 32 5 27Z"/></symbol>
+    <symbol id="sound" viewBox="0 0 32 32">
+      <path d="M2 11h6l8-7h2v24h-2l-8-7H2z"/>
+      <path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 32 32">
+      <path d="M2 11h6l8-7h2v24h-2l-8-7H2z"/>
+      <path d="m22 12 8 8m-8 0 8-8" stroke="currentColor" stroke-width="3.4"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 32 40"><path d="M16 0Q18 18 32 20Q18 22 16 40Q14 22 0 20Q14 18 16 0"/></symbol>
+  </svg>
+  <main data-mode="menu">
+    <canvas id="game" aria-label="Campo de tiro ao alvo 3D"></canvas>
+    <div id="effects" aria-hidden="true"></div>
+    <header>
+      <div class="badge">
+        <svg><use href="#trophy"/></svg>
+        <div><small id="label">Recorde</small><strong id="points">0</strong></div>
+      </div>
+      <div id="timer">1:00</div>
+      <div class="actions">
+        <button id="help" class="round" aria-label="Como jogar">?</button>
+        <button id="audio" class="round" aria-label="Desativar som"><svg><use href="#sound"/></svg></button>
+        <button id="pause" class="round" aria-label="Pausar"><svg viewBox="0 0 32 32"><path d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg></button>
+      </div>
+    </header>
+    <section id="menu">
+      <h1 aria-label="I don't have GOTY and i must HYAA!">
+        <svg viewBox="0 0 680 312" role="img" aria-label="I don't have GOTY and i must HYAA!">
+          <defs>
+            <linearGradient id="cream" x2="0" y2="1">
+              <stop stop-color="#fff"/><stop offset=".56" stop-color="#fffce3"/><stop offset="1" stop-color="#ffda92"/>
+            </linearGradient>
+            <linearGradient id="amber" x2="0" y2="1">
+              <stop stop-color="#fff37f"/><stop offset=".36" stop-color="#ffd631"/><stop offset=".58" stop-color="#ffbe14"/><stop offset="1" stop-color="#ff7906"/>
+            </linearGradient>
+            <g id="title" font-size="76">
+              <text x="340" y="83" textLength="582" lengthAdjust="spacingAndGlyphs">I DON'T HAVE <tspan fill="url(#amber)">GOTY</tspan></text>
+              <text x="340" y="139" font-size="49" letter-spacing="3">AND I MUST</text>
+            </g>
+            <text id="hyaa" x="340" y="270" font-size="176" textLength="470" lengthAdjust="spacingAndGlyphs">HYAA!</text>
+            <g id="logo"><use href="#title"/><use href="#hyaa"/></g>
+          </defs>
+          <g transform="translate(21 15) skewX(-9) rotate(-3 340 155)" stroke-linejoin="round">
+            <use href="#logo" fill="#15243b" stroke="#15243b" stroke-width="25" y="11"/>
+            <use href="#logo" fill="#bb5112" stroke="#15243b" stroke-width="23"/>
+            <use href="#hyaa" fill="#cc4415" y="7"/>
+            <use href="#title" fill="url(#cream)" y="-1"/>
+            <use href="#hyaa" fill="url(#amber)" stroke="#ffe377" stroke-width="2"/>
+            <path fill="#ffcd21" stroke="#17263a" stroke-width="8" d="m192 112-116 4 35 10-6 8 87-6zm297 0 116 4-35 10 6 8-87-6z"/>
+          </g>
+          <g fill="#ffda25" stroke="#17263a" stroke-width="9" paint-order="stroke">
+            <use href="#star" x="40" y="157" width="43" height="52"/>
+            <use href="#star" x="69" y="213" width="22" height="28"/>
+            <use href="#star" x="588" y="163" width="42" height="63"/>
+            <use href="#star" x="624" y="124" width="24" height="30"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="start">
+        <button class="primary" id="start" disabled><svg><use href="#play"/></svg><span>Jogar</span></button>
+        <p id="hint">Carregando…</p>
+      </div>
+    </section>
+    <div id="combo" aria-live="polite"></div>
+    <div id="aim" hidden></div>
+    <dialog aria-labelledby="heading">
+      <h2 id="heading"></h2>
+      <div id="instructions">
+        <p>O júri entregou o GOTY de 2026 à dupla de pilotos. A raposa pediu uma revanche no tiro ao alvo! Você tem <b>60 segundos</b>.</p>
+        <p>Clique ou toque no alvo para atirar. No teclado, mire com as setas e use a barra de espaço.</p>
+        <p>Cada acerto vale <b>100 pontos</b>. No centro, vale <b>200</b>. Emende acertos para multiplicar os pontos até <b>5×</b>.</p>
+        <p>Pressione Esc para pausar ou voltar.</p>
+      </div>
+      <p id="result"></p>
+      <button class="primary" id="continue"></button>
+      <button id="home">Menu inicial</button>
+    </dialog>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
