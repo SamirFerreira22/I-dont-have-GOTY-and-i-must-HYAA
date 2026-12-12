@@ -56,18 +56,28 @@ function screen(ctx, h) {
 }
 
 function awards(ctx, h) {
+  const y = h / 2 + 101
+  const gold = ctx.createLinearGradient(0, y - 207, 0, y + 4)
+  gold.addColorStop(0, '#fffbd2')
+  gold.addColorStop(0.38, '#ffcf48')
+  gold.addColorStop(0.49, '#fff0a2')
+  gold.addColorStop(0.53, '#d97b08')
+  gold.addColorStop(0.88, '#ffc432')
+  gold.addColorStop(1, '#fff0a0')
   ctx.textAlign = 'center'
-  ctx.fillStyle = '#fff5dd'
-  ctx.shadowColor = '#201234'
-  ctx.shadowBlur = 10
-  ctx.font = 'bold 65px Arial, sans-serif'
-  ctx.fillText('Peacock Theater', 500, 92)
-  ctx.font = '900 226px Arial, sans-serif'
-  ctx.fillStyle = '#ffdf73'
-  ctx.fillText('GOTY', 500, 313)
-  ctx.font = 'bold 100px Arial, sans-serif'
-  ctx.fillStyle = '#fff5dd'
-  ctx.fillText('2 0 2 6', 500, h - 19)
+  ctx.font = '900 290px Arial, sans-serif'
+  ctx.lineJoin = 'round'
+  ctx.strokeStyle = '#210e31'
+  ctx.lineWidth = 30
+  ctx.strokeText('GOTY', 500, y + 7)
+  ctx.strokeStyle = '#9f4809'
+  ctx.lineWidth = 12
+  ctx.strokeText('GOTY', 500, y + 9)
+  ctx.strokeStyle = '#fff2b0'
+  ctx.lineWidth = 5
+  ctx.strokeText('GOTY', 500, y)
+  ctx.fillStyle = gold
+  ctx.fillText('GOTY', 500, y)
 }
 
 function marquee(ctx, h) {
@@ -80,22 +90,17 @@ function marquee(ctx, h) {
   ctx.strokeRect(11, 11, 978, h - 22)
   ctx.strokeStyle = '#ff905b66'
   ctx.strokeRect(28, 28, 944, h - 56)
-  const colors = ['#ffdc20', '#ff7500', '#ff1544', '#ae32f0', '#1ba3ff', '#26db96']
-  colors.forEach((color, i) => {
-    ctx.fillStyle = color
-    ctx.beginPath()
-    ctx.arc(345 + i * 62, h * 0.246, 22, 0, Math.PI * 2)
-    ctx.fill()
-  })
-  ctx.fillStyle = 'white'
-  ctx.textAlign = 'center'
-  ctx.font = 'bold 174px Arial, sans-serif'
-  ctx.fillText('Peacock', 500, h * 0.535)
-  ctx.font = 'bold 86px Arial, sans-serif'
-  ctx.fillText('T H E A T E R', 500, h * 0.718)
-  ctx.fillStyle = '#ffd36a'
-  ctx.font = 'bold 39px Arial, sans-serif'
-  ctx.fillText('L O S   A N G E L E S', 500, h * 0.857)
+  ctx.fillStyle = '#ffcf64'
+  const star = new Path2D('M0 -45 L10 -10 47 0 10 10 0 45 -10 10 -47 0 -10 -10 Z')
+  for (const y of [h * 0.18, h * 0.82]) {
+    ctx.save()
+    ctx.translate(500, y)
+    ctx.fill(star)
+    ctx.fillRect(-295, -4, 225, 8)
+    ctx.fillRect(70, -4, 225, 8)
+    ctx.restore()
+  }
+  awards(ctx, h)
 }
 
 function floor(ctx, h) {

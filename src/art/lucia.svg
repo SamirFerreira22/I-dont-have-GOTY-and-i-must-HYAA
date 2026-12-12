@@ -30,9 +30,9 @@
     <g id="eye">
       <path stroke-width="2" d="M60 60Q69 49 79 54L93 61Q98 65 88 65L73 58Z"/>
       <path fill="#fff7dc" stroke-width="3.5" d="M61 67Q78 65 91 74Q77 90 61 67Z"/>
-      <circle cx="77" cy="73" r="7.5" fill="#85402c" stroke-width="2"/>
-      <circle cx="77" cy="72" r="4" stroke="none"/>
-      <circle cx="80" cy="71" r="2.5" stroke="none" fill="#fff"/>
+      <circle cx="77" cy="73" r="6.25" fill="#85402c" stroke-width="2"/>
+      <circle cx="77" cy="72.5" r="3.5" stroke="none"/>
+      <circle cx="79.5" cy="71" r="2.1" stroke="none" fill="#fff"/>
       <path d="M60 65Q68 70 74 68L68 71Z" stroke-width="2"/>
     </g>
     <use href="#eye" transform="translate(200 0) scale(-1 1)"/>

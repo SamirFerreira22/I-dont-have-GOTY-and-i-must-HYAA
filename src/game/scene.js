@@ -49,22 +49,14 @@ function lights(scene) {
 
 export async function createScene(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false })
-  renderer.autoClear = false
-  const world = new T.Scene(),
-    front = new T.Scene()
+  const world = new T.Scene()
   const camera = new T.PerspectiveCamera(46, 1, 0.1, 150)
   camera.position.set(0, 3.6, 12)
   camera.rotation.x = (-5 * Math.PI) / 180
-  const near = new T.OrthographicCamera(0, 100, 100, 0, 0.1, 120)
-  near.position.z = 60
-  const actor = youngLink()
-  front.add(actor)
-  lights(front)
+  const actor = youngLink(canvas)
   lights(world)
   const stage = theater(world)
-  const fill = new T.DirectionalLight(0xfff4e9, 1.11)
-  fill.position.set(6, 5, 6)
-  front.add(fill)
+
   const [her, him] = await Promise.all([portrait(lucia), portrait(jason)])
   const targets = [her, him, him, her].map(target)
   for (const { model } of targets) world.add(model)
@@ -73,16 +65,14 @@ export async function createScene(canvas) {
     clock = 0,
     recoil = 0,
     aim = 0
-  const origin = { x: 0, y: 0 }
+
   function resize() {
     aspect = innerWidth / innerHeight
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderer.setSize(innerWidth, innerHeight)
-    stage.scale.x = Math.max(0.61, aspect / 1.78)
+    stage.scale.x = aspect <= 1 ? Math.max(0.61, aspect * 1.15) : aspect / 1.78
     camera.aspect = aspect
     camera.updateProjectionMatrix()
-    near.right = 100 * aspect
-    near.updateProjectionMatrix()
   }
   resize()
   window.addEventListener('resize', resize)
@@ -91,15 +81,10 @@ export async function createScene(canvas) {
     clock += delta
     stage.animate(clock, menu)
     const narrow = aspect <= 1
-    const scale = (narrow ? Math.min(0.52, aspect * 0.82) : Math.min(1.1, aspect * 0.64)) * (menu ? 1 : 0.66)
-    actor.scale.setScalar(scale)
-    actor.position.x = (narrow ? -5 : 0) * scale
-    actor.rotation.y = menu ? 0 : (0.5 - pointer.x / innerWidth) * 0.38
+
     recoil = Math.max(0, recoil - delta * 4.5)
     aim = T.MathUtils.lerp(aim, menu ? 0 : 1 - (pointer.y / innerHeight) * 2, Math.min(1, delta * 14))
-    actor.animate(clock, aim, recoil)
-    origin.x = ((actor.position.x + 48 * scale) * innerHeight) / 100
-    origin.y = innerHeight * (1 - ((41 + aim * 2) * scale) / 100)
+    actor.animate(clock, aim, recoil, menu)
 
     const positions = menu
       ? narrow
@@ -124,10 +109,7 @@ export async function createScene(canvas) {
       panel.rotation.z = Math.sin(clock * 1.9 + i) * 0.035
       panel.position.y = 0.8 + (menu ? 0 : Math.sin(phase * 1.5) * 0.12)
     })
-    renderer.clear()
     renderer.render(world, camera)
-    renderer.clearDepth()
-    renderer.render(front, near)
   }
 
   const ray = new T.Raycaster()
@@ -147,5 +129,5 @@ export async function createScene(canvas) {
     }
   }
 
-  return { render, fire, origin }
+  return { render, fire, origin: actor.origin }
 }

@@ -5,7 +5,7 @@
 
 Nesta paródia, *GTA VI* leva o GOTY de 2026 e Link criança pede revanche no palco do Peacock Theater, em Los Angeles. Com o estilingue e a companhia de Navi, ele tem 60 segundos para acertar os alvos de papelão de Lucia e Jason.
 
-![Link criança e Navi no palco do Peacock Theater, diante dos alvos de Lucia e Jason](docs/menu.png)
+![Link criança com o escudo Deku e Navi diante dos alvos de Lucia e Jason no Peacock Theater](docs/menu.png)
 
 ## Como jogar
 
@@ -37,7 +37,7 @@ npm run dev
 | `index.html` | Interface, logotipo e ícones |
 | `src/main.js` | Telas, controles e cronômetro |
 | `src/game/` | Regras da partida, câmera, movimento e detecção dos acertos |
-| `src/art/` | Modelos em Three.js e ilustrações SVG |
+| `src/art/` | Palco 3D em Three.js, personagens em SVG e animações de Link e Navi |
 | `src/ui/` | Estilos, animações de acerto e sons sintetizados com Web Audio |
 | `test/` | Testes com o executor nativo do Node.js |
 | `.github/workflows/ci.yml` | Validação e publicação das releases |
