@@ -71,9 +71,9 @@
       <ellipse cx="330" cy="206" rx="6.5" ry="15" fill="#101b46" stroke="none"/>
       <circle cx="324" cy="198" r="4.6" fill="white" stroke="none"/>
       <path fill="#462838" d="M221 193Q250 168 290 201L277 197Q251 182 232 201ZM308 198Q319 179 337 187L331 192Q321 189 308 198Z" stroke-width="3"/>
-      <path fill="#8f491c" d="M219 170L245 163L288 184L286 190L244 174ZM308 179L328 158L335 158L312 187Z" stroke-width="4"/>
+      <path id="link-brows" fill="#803c1b" d="M218 164L240 158L294 190L290 198L241 172ZM306 187L330 157L339 162L311 195Z" stroke-width="5"/>
       <path fill="#d67241" stroke="none" d="M300 221L314 236L296 241L305 235Z"/>
-      <path fill="none" stroke="#883a30" stroke-width="5.5" d="M269 265Q288 270 304 259"/>
+      <path id="link-mouth" fill="none" stroke="#752d25" stroke-width="6.5" d="M263 271Q281 254 306 265"/>
       <path fill="none" stroke="#e78550" stroke-width="4" d="M235 241L229 250M247 243L242 251"/>
     </g>
 

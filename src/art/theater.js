@@ -233,8 +233,9 @@ export function theater(scene) {
   const beams = lights(group)
   group.animate = (time, menu) => {
     title.visible = !menu
-    const size = innerHeight < 520 ? 0.8 : 1
-    title.scale.set(size * Math.min(1.23, 1 / group.scale.x), size, 1)
+    const compact = innerHeight < 600
+    const width = Math.min(1.7 * group.scale.x, compact ? 1.18 : 1.4, 2.25 * innerWidth / innerHeight)
+    title.scale.set(width / group.scale.x, compact ? 0.92 : 1.24, 1)
     beams.forEach((beam, i) => {
       beam.rotation.z = beam.userData.tilt + Math.sin(time * 0.74 + i) * 0.14
     })

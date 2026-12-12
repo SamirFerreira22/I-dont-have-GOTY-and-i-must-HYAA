@@ -209,6 +209,13 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   #combo { top: max(10%,76px) }
 }
 @media (max-height: 520px) {
+  dialog:has(#instructions:not([hidden])) {
+    width: min(680px,92vw);
+    padding: 12px 20px;
+  }
+  dialog h2 { font-size: 28px }
+  dialog p { margin-top: 8px; font-size: 15px }
+  dialog .primary { height: 44px; margin: 12px 0 8px }
   header { --unit: 40px; top: 10px }
   #combo { top: 60px }
   @media (min-width: 620px) { #combo { top: 18px; left: calc(2.6vw + 122px) } }

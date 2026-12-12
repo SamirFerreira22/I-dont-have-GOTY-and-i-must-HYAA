@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { duration } from '../src/game/round.js'
+import { duration, maxSpeed } from '../src/game/round.js'
 import { createWaves, position } from '../src/game/waves.js'
 
 function seeded(seed) {
@@ -12,7 +12,6 @@ test('combina movimentos simultâneos e varia o ritmo, as fileiras e as trajetó
   const active = (time) => spawns.filter((s) => s.start <= time && time < s.end)
   assert.ok(spawns.some((s) => new Set(active(s.start).map((a) => a.pattern)).size === 3))
   assert.ok(spawns.some((s) => s.pattern === 'parade'))
-  assert.ok(spawns.filter((s) => s.start >= 45).length > spawns.filter((s) => s.start < 15).length)
   assert.notEqual(spawns[1].start, spawns[2].start - spawns[1].start)
   assert.notDeepEqual(spawns, createWaves(seeded(48)))
   assert.deepEqual(spawns, createWaves(seeded(47)))
@@ -42,9 +41,11 @@ test('os três espaços respeitam os limites do palco e mantêm os centros separ
   for (const random of [() => 0, () => 0.5, () => 0.999, seeded(5), seeded(76)]) {
     const spawns = createWaves(random)
     assert.equal(spawns[0].start, 0)
-    assert.equal(spawns.at(-1).end, duration)
+    let covered = 0
     for (const s of spawns) {
-      assert.ok(s.start + 0.8 <= s.end && s.end <= duration)
+      assert.ok(s.start <= covered)
+      covered = Math.max(covered, s.end)
+      assert.ok((s.end - s.start) * 100 / maxSpeed >= 0.75)
       const others = spawns.filter((a) => a.index < s.index && a.end > s.start)
       assert.ok(others.length < 3)
       for (let time = s.start; time < s.end; time += 0.05) {
@@ -55,5 +56,6 @@ test('os três espaços respeitam os limites do palco e mantêm os centros separ
         }
       }
     }
+    assert.ok(covered >= duration * maxSpeed / 100)
   }
 })

@@ -1,5 +1,7 @@
-import { duration } from './round.js'
+import { duration, maxSpeed } from './round.js'
 
+const timeline = duration * maxSpeed / 100
+const beat = 0.54
 const patterns = ['corners', 'sway', 'rush']
 const lanes = [-1, 0, 1]
 
@@ -12,7 +14,7 @@ export function createWaves(random = Math.random) {
   let nextBonus = 0
 
   function add(pattern, lane, reverse, lifetime) {
-    const end = Math.min(duration, start + lifetime)
+    const end = start + lifetime
     const bonus = start >= nextBonus && random() < 0.25
     if (bonus) nextBonus = end + 0.3
     const phase = random() * 2 * Math.PI
@@ -21,9 +23,8 @@ export function createWaves(random = Math.random) {
     return end
   }
 
-  while (start <= duration - 0.8) {
-    const beat = 0.54 - Math.floor(start / 15) * 0.04
-    if (start >= nextParade && start < duration - 5) {
+  while (start < timeline) {
+    if (start >= nextParade) {
       // A fileira atravessa as três faixas e precisa do palco livre.
       start = Math.max(start, ...freeAt)
       const reverse = random() < 0.5
@@ -43,7 +44,6 @@ export function createWaves(random = Math.random) {
     freeAt[lane + 1] = add(pattern, lane, random() < 0.5, lifetime)
     start = Math.max(start + beat * (0.55 + random() * 0.8), Math.min(...freeAt))
   }
-  spawns.at(-1).end = duration
   return spawns
 }
 

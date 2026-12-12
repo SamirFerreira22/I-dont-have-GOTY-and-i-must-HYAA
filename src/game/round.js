@@ -1,7 +1,14 @@
 export const duration = 60
+export const maxSpeed = 140
 
 export function newRound() {
-  return { time: duration, score: 0, streak: 0, multiplier: 1, hits: 0, shots: 0 }
+  return { time: duration, targetTime: 0, speed: 100, score: 0, streak: 0, multiplier: 1, hits: 0, shots: 0 }
+}
+
+export function advance(round, delta) {
+  const step = Math.min(round.time, delta)
+  round.time -= step
+  round.targetTime += step * round.speed / 100
 }
 
 export function shoot(round, hit, bonus = false) {
@@ -11,7 +18,9 @@ export function shoot(round, hit, bonus = false) {
   round.multiplier = Math.min(5, 1 + Math.floor(round.streak / 3))
   if (!hit) return 0
   round.hits++
-  const points = (hit === 'center' ? 200 : 100) * round.multiplier * (bonus ? 3 : 1)
+  const precision = hit === 'center' ? 2 : 1
+  round.speed = Math.min(maxSpeed, round.speed + precision)
+  const points = 100 * precision * round.multiplier * (bonus ? 3 : 1)
   round.score += points
   return points
 }

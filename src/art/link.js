@@ -4,6 +4,8 @@ export function youngLink(canvas) {
   canvas.insertAdjacentHTML('afterend', drawing)
   const svg = canvas.nextElementSibling
   const head = svg.querySelector('#link-head')
+  const brows = svg.querySelector('#link-brows')
+  const mouth = svg.querySelector('#link-mouth')
   const arms = svg.querySelector('#link-arms')
   const elastic = svg.querySelector('#elastic')
   const navi = svg.querySelector('#navi')
@@ -38,12 +40,16 @@ export function youngLink(canvas) {
     wings.setAttribute('transform', `scale(${0.79 + 0.21 * Math.cos(time * 22)} 1)`)
   }
 
-  function animate(time, aim, shot, menu, mark) {
+  function animate(time, aim, shot, smile, menu, mark) {
     const size = innerWidth <= innerHeight
       ? Math.min(innerHeight * 0.52, innerWidth * 0.75)
       : Math.min(innerHeight * 1.1, innerWidth * 0.64)
     const scale = size * (menu ? 1 : 0.66) / 1000
     svg.style.width = 560 * scale + 'px'
+
+    const grin = Math.min(1, (1 - smile) * 8, smile * 5)
+    brows.setAttribute('transform', `translate(0 ${-8 * grin})`)
+    mouth.setAttribute('d', `M263 ${271 - 13 * grin}Q281 ${254 + 22 * grin} 306 ${265 - 5 * grin}`)
 
     const x = -shot * 8
     const y = 2 * Math.cos(time * 2) - aim * 23

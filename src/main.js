@@ -1,5 +1,5 @@
 import { createScene } from './game/scene.js'
-import { duration, newRound, shoot } from './game/round.js'
+import { advance, newRound, shoot } from './game/round.js'
 import { enableSound, tone, feedback } from './ui/feedback.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -162,11 +162,11 @@ function frame(now) {
         pointer.y + step * (keys.has('ArrowDown') - keys.has('ArrowUp')),
       )
     const seconds = Math.ceil(round.time)
-    round.time = Math.max(0, round.time - delta)
+    advance(round, delta)
     if (Math.ceil(round.time) !== seconds) hud()
     if (!round.time) showDialog('end')
   }
-  game.render(mode === 'play' || mode === 'menu' ? delta : 0, mode === 'menu', duration - round.time, pointer)
+  game.render(mode === 'play' || mode === 'menu' ? delta : 0, mode === 'menu', round.targetTime, pointer)
   requestAnimationFrame(frame)
 }
 

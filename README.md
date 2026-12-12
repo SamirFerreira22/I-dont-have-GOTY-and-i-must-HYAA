@@ -17,11 +17,13 @@ Para jogar a versão publicada, extraia `hyaa.zip` e abra `index.html` em um nav
 | Jogar pelo teclado | Setas para mirar e espaço para disparar |
 | Pausar e continuar | Esc ou botão de pausa |
 
-Na `develop`, cada alvo segue seu próprio movimento. Enquanto um oscila, outro pode surgir em um canto ou avançar e mudar de direção no meio do caminho. Entre essas combinações, fileiras de três a cinco alvos atravessam o palco. Os intervalos entre aparições variam e o ritmo acelera a cada 15 segundos.
+Na `develop`, cada alvo segue seu próprio movimento. Enquanto um oscila, outro pode surgir em um canto ou avançar e mudar de direção no meio do caminho. Entre essas combinações, fileiras de três a cinco alvos atravessam o palco.
+
+O ritmo acompanha os acertos. Cada acerto comum acrescenta 1% da velocidade inicial, e um acerto no centro (**HYAA!**) acrescenta 2%. O limite é 1,4× a velocidade inicial. Errar quebra o combo e mantém a velocidade. A partida dura 60 segundos e começa sempre na velocidade normal.
 
 Acerte a figura para ganhar 100 pontos ou o centro dourado para ganhar 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro interrompe a sequência.
 
-**Siga a Navi vermelha.** Quando ela paira sobre um alvo com a marca de 3×, o acerto vale o triplo, incluindo o combo. Com um combo de 2×, o centro desse alvo rende 1.200 pontos. A chance é de 25% a cada aparição elegível. O sorteio fica suspenso até 0,3 segundo depois do fim previsto do alvo anterior com bônus.
+**Siga a Navi vermelha.** Quando ela paira sobre um alvo com a marca de 3×, o acerto vale o triplo, incluindo o combo. Com um combo de 2×, o centro desse alvo rende 1.200 pontos. A chance é de 25% a cada aparição elegível. Só um alvo recebe o bônus por vez. Link abre um leve sorriso quando você acerta esse alvo.
 
 ![Navi vermelha indica o alvo que vale o triplo no palco do Peacock Theater](docs/bonus.png)
 

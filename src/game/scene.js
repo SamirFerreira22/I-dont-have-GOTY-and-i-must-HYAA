@@ -66,11 +66,13 @@ export async function createScene(canvas) {
   let aspect,
     spawns = [],
     clock = 0,
+    smile = 0,
     recoil = 0,
     aim = 0
 
   function start() {
     spawns = createWaves()
+    smile = 0
     recoil = 0
     aim = 0
   }
@@ -91,6 +93,7 @@ export async function createScene(canvas) {
     stage.animate(clock, menu)
     const narrow = aspect <= 1
 
+    smile = menu ? 0 : Math.max(0, smile - delta)
     recoil = Math.max(0, recoil - delta * 4.5)
     aim = T.MathUtils.lerp(aim, menu ? 0 : 1 - (pointer.y / innerHeight) * 2, Math.min(1, delta * 14))
     const positions = narrow ? [0.19, 0.5, 0.81] : [0.429, 0.612, 0.795]
@@ -134,7 +137,7 @@ export async function createScene(canvas) {
     if (marked) {
       peak.set(0, marked.panel.position.y + 2.9, 0.2).applyMatrix4(marked.model.matrixWorld).project(camera)
     }
-    actor.animate(clock, aim, recoil, menu, marked && {
+    actor.animate(clock, aim, recoil, smile, menu, marked && {
       target: marked.spawn,
       age: elapsed - marked.spawn.start,
       x: (peak.x + 1) * innerWidth / 2,
@@ -156,6 +159,7 @@ export async function createScene(canvas) {
         const target = live.find((t) => t.panel === object)
         target.live = false
         target.spawn.hitAt = clock
+        if (target.spawn.bonus) smile = 1
         return { zone, bonus: target.spawn.bonus }
       }
     }
