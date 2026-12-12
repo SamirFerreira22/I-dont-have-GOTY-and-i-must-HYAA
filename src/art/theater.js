@@ -232,7 +232,8 @@ export function theater(scene) {
   group.add(bake(hall))
   const beams = lights(group)
   group.animate = (time, menu) => {
-    title.visible = !menu
+    title.visible = menu < 1
+    title.material.opacity = 1 - menu
     const compact = innerHeight < 600
     const width = Math.min(1.7 * group.scale.x, compact ? 1.18 : 1.4, 2.25 * innerWidth / innerHeight)
     title.scale.set(width / group.scale.x, compact ? 0.92 : 1.24, 1)

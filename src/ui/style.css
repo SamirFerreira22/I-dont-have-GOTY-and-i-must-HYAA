@@ -16,8 +16,15 @@
 body, h1, h2, p { margin: 0 }
 main, #game, #effects, #menu { position: absolute; inset: 0; overflow: hidden }
 main { touch-action: none }
-#young-link { position: absolute; bottom: 0; left: 0; width: 0; overflow: visible; pointer-events: none }
-[data-mode=menu] #young-link { z-index: 1 }
+#game { transition: filter .8s, scale .8s }
+[data-mode=menu] #game { filter: blur(6px) brightness(.73); scale: 1.035 }
+#young-link, #menu-link { position: absolute; bottom: 0; left: 0; width: 0; pointer-events: none }
+#young-link { overflow: visible }
+#menu-link { z-index: 1; filter: drop-shadow(0 0 18px #ff9a5945) }
+.link-breath, .link-menu-aim { animation: breathe 3.8s ease-in-out infinite }
+.link-breath { transform-origin: 50% 100% }
+.link-menu-aim { animation-delay: -.32s; transform-origin: 69% 73% }
+@keyframes breathe { 50% { transform: translateY(-.65%) scaleY(1.012) } }
 #navi-badge { display: none }
 #navi.bonus #navi-badge { display: block }
 #navi.bonus > circle:first-child { fill: url(#navi-red) }
@@ -40,19 +47,23 @@ button:focus-visible { outline: 4px solid white; outline-offset: 6px }
 button:enabled:active { scale: .96; translate: 0 3px }
 #menu, header, #effects, #aim, #combo { pointer-events: none }
 button { pointer-events: auto }
-#menu::before {
+main::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 40%, transparent 57%, #10204035), linear-gradient(transparent 77%, #16242745);
+  pointer-events: none;
+  background: radial-gradient(ellipse at 72% 39%, transparent 20%, #1009239e), linear-gradient(90deg, #140e30a6, transparent 75%);
+  opacity: 0;
+  transition: opacity .8s;
 }
+[data-mode=menu]::after { opacity: 1 }
 header {
   position: absolute;
   inset: max(3vh,16px) 2.6vw auto;
   display: flex;
   align-items: start;
   justify-content: space-between;
-  z-index: 1;
+  z-index: 3;
   --unit: clamp(46px, 7.1vmin, 68px);
 }
 .badge, .round, #timer {
@@ -77,16 +88,31 @@ strong { display: block; font-size: calc(var(--unit) * .43); line-height: .99; f
 .actions { display: flex; gap: 12px }
 .round { width: var(--unit); font-size: calc(var(--unit) * .6) }
 .round svg { width: 52%; height: 55% }
+#menu {
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  right: 45%;
+  padding-top: 3vh;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity .38s ease-out, visibility 0s .38s;
+}
+[data-mode=menu] #menu { opacity: 1; visibility: visible; transition-delay: 0s }
 h1 {
-  position: absolute;
-  width: min(59vw, 72vh);
-  left: 50%;
-  translate: -50%;
-  top: 2%;
+  width: min(54vw, 91vh);
   text-anchor: middle;
   filter: drop-shadow(0 6px 0 #182f444d);
 }
-.start { position: absolute; inset: auto 0 5.3%; text-align: center }
+.title-type { stroke: var(--ink); stroke-width: 20px; paint-order: stroke; filter: drop-shadow(0 8px var(--ink)) }
+.title-shout { stroke-width: 16px; filter: drop-shadow(0 5px #cb5715) drop-shadow(0 6px var(--ink)) }
+.floating { animation: float-letter 3.6s ease-in-out infinite }
+.floating:nth-child(2n) { animation-delay: -.7s }
+.floating:nth-child(3) { animation-delay: -1.4s }
+.floating:nth-child(5) { animation-delay: -2.1s }
+@keyframes float-letter { 50% { translate: 0 -5px } }
+.start { text-align: center; margin-top: clamp(3px, 1.5vh, 18px) }
 .primary {
   width: clamp(205px,32vh,320px);
   height: clamp(62px,9.4vh,94px);
@@ -114,8 +140,8 @@ h1 {
   letter-spacing: .02em;
   margin: 26px auto 0;
 }
-main:not([data-mode=menu]) :is(#menu, #help),
-main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
+main:not([data-mode=menu]) #help,
+main:is([data-mode=menu], [data-mode=intro]) :is(#pause, #timer, #combo) { display: none }
 #timer, #combo {
   position: absolute;
   left: 50%;
@@ -200,10 +226,10 @@ dialog b { color: #ffdf6c }
 dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px }
 #home { border: 0; background: transparent; font-size: 21px; margin-top: 16px }
 @media (max-aspect-ratio: 1/1) {
-  h1 { top: 11.5%; width: min(100vw,56vh) }
-  .start { bottom: 6%; left: 34% }
-  .start .primary { width: 74%; max-width: 290px; font-size: clamp(27px,7vw,42px); height: clamp(52px,13vw,76px) }
-  #hint { max-width: 82%; font-size: clamp(17px, 4vw, 25px); margin-top: 20px }
+  #menu { right: 0; place-content: space-between center; padding: max(13vh, 62px) 0 max(5vh, env(safe-area-inset-bottom)) }
+  h1 { width: min(98vw, 54vh) }
+  .start .primary { width: clamp(156px, 54vw, 270px); font-size: clamp(27px,7vw,42px); height: clamp(52px,13vw,76px) }
+  #hint { font-size: clamp(17px, 4vw, 25px); margin-top: 20px }
   .badge { gap: 6px; padding: 0 12px 0 7px }
   .actions { gap: 7px }
   #combo { top: max(10%,76px) }
@@ -222,7 +248,9 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   .badge { padding: 0 12px 0 6px; gap: 4px }
   .primary { width: 170px; height: 48px; font-size: 25px }
   #hint { font-size: 16px; margin-top: 16px }
-  .start { bottom: 4% }
-  h1 { width: min(59vw,72vh); top: 0 }
-  @media (max-aspect-ratio: 1/1) { h1 { top: 13%; width: 53vh } }
+  h1 { width: min(54vw, 83vh) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #game, #menu, main::after { transition: none }
+  .floating, .link-breath, .link-menu-aim { animation: none }
 }

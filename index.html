@@ -34,7 +34,7 @@
     <symbol id="star" viewBox="0 0 32 40"><path d="M16 0Q18 18 32 20Q18 22 16 40Q14 22 0 20Q14 18 16 0"/></symbol>
   </svg>
   <main data-mode="menu">
-    <canvas id="game" aria-label="Link com o escudo Deku nas costas e o estilingue diante dos alvos de Lucia e Jason no Peacock Theater"></canvas>
+    <canvas id="game" aria-label="Peacock Theater, palco do minigame de estilingue com Link"></canvas>
     <div id="effects" aria-hidden="true"></div>
     <header>
       <div class="badge">
@@ -50,7 +50,7 @@
     </header>
     <section id="menu">
       <h1 aria-label="I don't have GOTY and i must HYAA!">
-        <svg viewBox="0 0 680 312" role="img" aria-label="I don't have GOTY and i must HYAA!">
+        <svg viewBox="0 0 680 312" aria-hidden="true">
           <defs>
             <linearGradient id="cream" x2="0" y2="1">
               <stop stop-color="#fff"/><stop offset=".56" stop-color="#fffce3"/><stop offset="1" stop-color="#ffda92"/>
@@ -58,20 +58,20 @@
             <linearGradient id="amber" x2="0" y2="1">
               <stop stop-color="#fff37f"/><stop offset=".36" stop-color="#ffd631"/><stop offset=".58" stop-color="#ffbe14"/><stop offset="1" stop-color="#ff7906"/>
             </linearGradient>
-            <g id="title" font-size="76">
-              <text x="340" y="83" textLength="582" lengthAdjust="spacingAndGlyphs">I DON'T HAVE <tspan fill="url(#amber)">GOTY</tspan></text>
-              <text x="340" y="139" font-size="49" letter-spacing="3">AND I MUST</text>
-            </g>
-            <text id="hyaa" x="340" y="270" font-size="176" textLength="470" lengthAdjust="spacingAndGlyphs">HYAA!</text>
-            <g id="logo"><use href="#title"/><use href="#hyaa"/></g>
           </defs>
           <g transform="translate(21 15) skewX(-9) rotate(-3 340 155)" stroke-linejoin="round">
-            <use href="#logo" fill="#15243b" stroke="#15243b" stroke-width="25" y="11"/>
-            <use href="#logo" fill="#bb5112" stroke="#15243b" stroke-width="23"/>
-            <use href="#hyaa" fill="#cc4415" y="7"/>
-            <use href="#title" fill="url(#cream)" y="-1"/>
-            <use href="#hyaa" fill="url(#amber)" stroke="#ffe377" stroke-width="2"/>
             <path fill="#ffcd21" stroke="#17263a" stroke-width="8" d="m192 112-116 4 35 10-6 8 87-6zm297 0 116 4-35 10 6 8-87-6z"/>
+            <g class="title-type" fill="url(#cream)" font-size="76">
+              <text class="floating" x="340" y="82" textLength="582" lengthAdjust="spacingAndGlyphs">I DON'T HAVE <tspan fill="url(#amber)">GOTY</tspan></text>
+              <text class="floating" x="340" y="138" font-size="49" letter-spacing="3">AND I MUST</text>
+            </g>
+            <g class="title-type title-shout" fill="url(#amber)" font-size="176">
+              <text class="floating" x="158" y="270">H</text>
+              <text class="floating" x="268" y="270">Y</text>
+              <text class="floating" x="375" y="270">A</text>
+              <text class="floating" x="486" y="270">A</text>
+              <text class="floating" x="567" y="270">!</text>
+            </g>
           </g>
           <g fill="#ffda25" stroke="#17263a" stroke-width="9" paint-order="stroke">
             <use href="#star" x="40" y="157" width="43" height="52"/>
