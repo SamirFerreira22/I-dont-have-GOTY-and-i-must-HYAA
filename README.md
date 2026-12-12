@@ -3,13 +3,13 @@
 [![CI](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml/badge.svg)](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml)
 [**Baixar a última versão**](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/releases/latest/download/hyaa.zip)
 
-O júri deu o GOTY de 2026 a uma dupla de pilotos. A raposa pediu uma revanche. Tem 60 segundos, um arco e um campo cheio de alvos de papelão.
+Nesta paródia, *GTA VI* leva o GOTY de 2026 e Link criança pede revanche no palco do Peacock Theater, em Los Angeles. Com o estilingue e a companhia de Navi, ele tem 60 segundos para acertar os alvos de papelão de Lucia e Jason.
 
-![Raposa arqueira mirando em três alvos, com um castelo ao fundo](docs/menu.png)
+![Link criança e Navi no palco do Peacock Theater, diante dos alvos de Lucia e Jason](docs/menu.png)
 
 ## Como jogar
 
-Extraia `hyaa.zip` e abra `index.html` em um navegador com WebGL 2. O jogo funciona offline e guarda seu recorde no navegador quando o armazenamento local está disponível.
+Para jogar a versão publicada, extraia `hyaa.zip` e abra `index.html` em um navegador com WebGL 2. Para experimentar as mudanças da `develop`, use o servidor de desenvolvimento ou abra `dist/index.html` após o build. O jogo funciona offline e guarda seu recorde no navegador quando o armazenamento local está disponível.
 
 | Ação | Controle |
 | --- | --- |
@@ -44,9 +44,11 @@ npm run dev
 
 ## Versões e releases
 
+As mudanças são desenvolvidas e testadas na `develop` local. O envio ao GitHub, a integração na `main` e a criação da tag dependem de revisão e aprovação do responsável pelo projeto.
+
 Cada pull request e push em `main` passa pelos testes e pelo build no [GitHub Actions](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions). Tags no formato `vMAJOR.MINOR.PATCH` também publicam uma release com `hyaa.zip` após as verificações.
 
-Para lançar uma correção a partir da `main` atualizada e sem alterações pendentes, execute
+Depois da aprovação e do merge, para lançar uma correção a partir da `main` atualizada e sem alterações pendentes, execute
 
 ```sh
 npm version patch
@@ -57,4 +59,6 @@ git push origin main --follow-tags
 
 Projeto de portfólio gratuito, educacional e sem fins lucrativos. O resultado da premiação faz parte da piada. A inspiração vem do minigame de tiro ao alvo de *The Legend of Zelda: Ocarina of Time* e da rivalidade imaginária com *Grand Theft Auto VI*. As franquias pertencem aos respectivos titulares. Este projeto é independente.
 
-A raposa, a dupla de pilotos, as ilustrações e o cenário foram criados para este jogo. Os modelos são gerados por código, sem arquivos de outras franquias. A renderização usa [Three.js](https://threejs.org/) (MIT). [Lilita One](https://fontsource.org/fonts/lilita-one) e [Nunito Sans](https://fontsource.org/fonts/nunito-sans) são distribuídas pelo Fontsource sob a SIL Open Font License 1.1.
+Os personagens foram reinterpretados a partir de referências fornecidas para o projeto. Link e Navi pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. O cenário é uma interpretação estilizada do [Peacock Theater](https://www.peacocktheater.com/), inspirada também em [imagens do palco da premiação](https://www.videogameschronicle.com/features/opinion/the-game-awards-was-one-of-the-best-but-it-should-do-more/).
+
+A renderização usa [Three.js](https://threejs.org/) (MIT). [Lilita One](https://fontsource.org/fonts/lilita-one) e [Nunito Sans](https://fontsource.org/fonts/nunito-sans) são distribuídas pelo Fontsource sob a SIL Open Font License 1.1.

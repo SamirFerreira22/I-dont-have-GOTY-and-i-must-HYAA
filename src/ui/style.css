@@ -141,12 +141,22 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
 .pop { color: #ffdf39; font-size: clamp(22px,4.5vh,52px); animation: pop .72s ease-out forwards }
 .spark { background: #ffec67; width: 10px; height: 16px; animation: burst .44s forwards }
 .trail {
-  height: 6px;
-  translate: 0;
+  height: 10px;
+  translate: 0 -50%;
   transform-origin: left;
-  background: linear-gradient(90deg,transparent,#ffffce);
+  background: linear-gradient(90deg,transparent 10%,#ffce615e);
   filter: drop-shadow(0 0 3px orange);
   animation: fly .16s ease-out forwards;
+}
+.trail::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  right: 0;
+  border-radius: 50%;
+  background: #fff6a4;
+  box-shadow: 0 0 4px #ffca24;
 }
 @keyframes pop {
   0% { transform: scale(.4) }
@@ -155,9 +165,9 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
 }
 @keyframes burst { to { transform: translate(var(--dx),var(--dy)) rotate(250deg); opacity: 0 } }
 @keyframes fly {
-  from { clip-path: inset(0 100% 0 0) }
-  65% { clip-path: inset(0 0 0 55%) }
-  to { clip-path: inset(0 0 0 100%); opacity: 0 }
+  from { width: 0 }
+  68% { clip-path: inset(-4px -4px -4px 62%) }
+  to { clip-path: inset(-4px -4px -4px 100%); opacity: 0 }
 }
 dialog {
   width: min(440px,92vw);
@@ -186,6 +196,7 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
 }
 @media (max-height: 520px) {
   header { --unit: 40px; top: 10px }
+  #combo { top: 46px; left: 4vw; translate: 0; margin: 14px 0 }
   .badge { padding: 0 12px 0 6px; gap: 4px }
   .primary { width: 170px; height: 48px; font-size: 25px }
   #hint { font-size: 16px; margin-top: 16px }

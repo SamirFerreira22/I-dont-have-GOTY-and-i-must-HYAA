@@ -1,9 +1,9 @@
 import * as T from 'three'
-import { valley } from '../art/valley.js'
-import { ranger } from '../art/fox.js'
+import { theater } from '../art/theater.js'
+import { youngLink } from '../art/link.js'
 import { bake, pole } from '../art/shapes.js'
-import pink from '../art/racer-pink.svg'
-import blue from '../art/racer-blue.svg'
+import lucia from '../art/lucia.svg'
+import jason from '../art/jason.svg'
 import { hitZone } from './round.js'
 
 async function portrait(url) {
@@ -25,15 +25,15 @@ async function portrait(url) {
 function target(material) {
   const model = new T.Group()
   const base = new T.Group()
-  pole(base, 0x6c371f, [0, 0, 0], [0, 0.39, 0], 1.02, 0.91, 14)
+  pole(base, 0x22204a, [0, 0, 0], [0, 0.39, 0], 1.02, 0.91, 14)
   pole(base, 0xffae20, [0, 0.27, 0], [0, 0.39, 0], 0.97, 0.97, 14)
-  pole(base, 0xd88135, [0, 0.39, 0], [0, 0.47, 0], 0.9, 0.83, 14)
-  pole(base, 0x915026, [0, 0.44, 0], [0, 0.89, 0], 0.16)
+  pole(base, 0x734094, [0, 0.39, 0], [0, 0.47, 0], 0.9, 0.83, 14)
+  pole(base, 0xb27a32, [0, 0.44, 0], [0, 0.89, 0], 0.16)
   const panel = new T.Mesh(new T.PlaneGeometry(2.32, 2.9).translate(0, 1.45, 0), material)
   panel.position.set(0, 0.8, 0.2)
   const shadow = new T.Mesh(
     new T.CircleGeometry(1.26, 16),
-    new T.MeshBasicMaterial({ color: 0x382317, transparent: true, opacity: 0.33 }),
+    new T.MeshBasicMaterial({ color: 0x090329, transparent: true, opacity: 0.58 }),
   )
   shadow.rotation.x = -Math.PI / 2
   shadow.position.set(0.17, 0.054, -0.12)
@@ -57,13 +57,16 @@ export async function createScene(canvas) {
   camera.rotation.x = (-5 * Math.PI) / 180
   const near = new T.OrthographicCamera(0, 100, 100, 0, 0.1, 120)
   near.position.z = 60
-  const actor = ranger()
+  const actor = youngLink()
   front.add(actor)
   lights(front)
   lights(world)
-  const field = valley(world)
-  const materials = await Promise.all([portrait(pink), portrait(blue)])
-  const targets = [0, 1, 0, 1].map((i) => target(materials[i]))
+  const stage = theater(world)
+  const fill = new T.DirectionalLight(0xfff4e9, 1.11)
+  fill.position.set(6, 5, 6)
+  front.add(fill)
+  const [her, him] = await Promise.all([portrait(lucia), portrait(jason)])
+  const targets = [her, him, him, her].map(target)
   for (const { model } of targets) world.add(model)
 
   let aspect,
@@ -75,7 +78,7 @@ export async function createScene(canvas) {
     aspect = innerWidth / innerHeight
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75))
     renderer.setSize(innerWidth, innerHeight)
-    field.scale.x = Math.max(0.61, aspect / 1.78)
+    stage.scale.x = Math.max(0.61, aspect / 1.78)
     camera.aspect = aspect
     camera.updateProjectionMatrix()
     near.right = 100 * aspect
@@ -86,6 +89,7 @@ export async function createScene(canvas) {
 
   function render(delta, menu, elapsed, pointer) {
     clock += delta
+    stage.animate(clock, menu)
     const narrow = aspect <= 1
     const scale = (narrow ? Math.min(0.52, aspect * 0.82) : Math.min(1.1, aspect * 0.64)) * (menu ? 1 : 0.66)
     actor.scale.setScalar(scale)
@@ -94,8 +98,8 @@ export async function createScene(canvas) {
     recoil = Math.max(0, recoil - delta * 4.5)
     aim = T.MathUtils.lerp(aim, menu ? 0 : 1 - (pointer.y / innerHeight) * 2, Math.min(1, delta * 14))
     actor.animate(clock, aim, recoil)
-    origin.x = ((actor.position.x + 55 * scale) * innerHeight) / 100
-    origin.y = innerHeight * (1 - ((33 + aim * 2) * scale) / 100)
+    origin.x = ((actor.position.x + 48 * scale) * innerHeight) / 100
+    origin.y = innerHeight * (1 - ((41 + aim * 2) * scale) / 100)
 
     const positions = menu
       ? narrow
