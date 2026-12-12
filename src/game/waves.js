@@ -1,56 +1,75 @@
 import { duration } from './round.js'
 
-const patterns = ['parade', 'corners', 'sway', 'rush']
-const waveLength = 5
-// Menos de três intervalos mantém no máximo três alvos em cena.
-const span = 2.75
+const patterns = ['corners', 'sway', 'rush']
+const lanes = [-1, 0, 1]
 
 export function createWaves(random = Math.random) {
   const spawns = []
-  let available = 0
-  let order = []
-  for (let wave = 0; wave < duration / waveLength; wave++) {
-    if (!order.length) order = [...patterns]
-    let pick = Math.floor(random() * order.length)
-    if (order[pick] === spawns.at(-1)?.pattern) pick = (pick + 1) % order.length
-    const [pattern] = order.splice(pick, 1)
-    const reverse = random() < 0.5
-    const count = 8 + Math.floor(wave / 3)
-    const interval = waveLength / (count - 1 + span)
-    for (let i = 0; i < count; i++) {
-      const start = wave * waveLength + i * interval
-      const lifetime = pattern === 'parade' || i === count - 1 ? span : span - random() * 0.7
-      const end = start + lifetime * interval
-      const bonus = start >= available && random() < 0.25
-      if (bonus) available = end + 0.3
-      spawns.push({ pattern, reverse, index: i, start, end, bonus })
-    }
+  const freeAt = [0, 0, 0]
+  const pick = (items) => items[Math.floor(random() * items.length)]
+  let start = 0
+  let nextParade = 4 + random() * 6
+  let nextBonus = 0
+
+  function add(pattern, lane, reverse, lifetime) {
+    const end = Math.min(duration, start + lifetime)
+    const bonus = start >= nextBonus && random() < 0.25
+    if (bonus) nextBonus = end + 0.3
+    const phase = random() * 2 * Math.PI
+    const turn = pattern === 'rush' && random() < 0.3
+    spawns.push({ pattern, lane, reverse, phase, turn, index: spawns.length, start, end, bonus })
+    return end
   }
+
+  while (start <= duration - 0.8) {
+    const beat = 0.54 - Math.floor(start / 15) * 0.04
+    if (start >= nextParade && start < duration - 5) {
+      // A fileira atravessa as três faixas e precisa do palco livre.
+      start = Math.max(start, ...freeAt)
+      const reverse = random() < 0.5
+      const count = pick([3, 4, 5])
+      for (let i = 0; i < count; i++) {
+        add('parade', 0, reverse, beat * 2.75)
+        start += beat
+      }
+      start = spawns.at(-1).end
+      nextParade = start + 4 + random() * 6
+      continue
+    }
+
+    const lane = pick(lanes.filter((l) => freeAt[l + 1] <= start))
+    const pattern = pick(patterns.filter((p) => p !== spawns.at(-1)?.pattern))
+    const lifetime = beat * (1.95 + random())
+    freeAt[lane + 1] = add(pattern, lane, random() < 0.5, lifetime)
+    start = Math.max(start + beat * (0.55 + random() * 0.8), Math.min(...freeAt))
+  }
+  spawns.at(-1).end = duration
   return spawns
 }
 
-export function position({ pattern, reverse, index, start, end }, elapsed) {
+export function position({ pattern, reverse, lane, phase, turn, start, end }, elapsed) {
   const t = (elapsed - start) / (end - start)
   const side = reverse ? -1 : 1
-  const lane = (index % 3 - 1) * side
   const pulse = Math.sin(Math.PI * t)
+  const angle = phase + side * t * 2 * Math.PI
+  const swing = Math.sin(angle)
   if (pattern === 'parade') {
-    return { x: 0.5 + side * (t - 0.5) * 0.78, z: -5, lift: 0.2 }
+    return { x: 0.5 + side * (t - 0.5) * 0.78, z: -5 + swing, lift: 0.2 + 0.15 * Math.cos(angle) }
   }
   if (pattern === 'corners') {
-    const edge = [-1, 1, 0][index % 3] * side
-    const near = index % 2 === 0
-    const x = near ? 0.54 + edge * 0.26 : 0.5 + edge * 0.38
-    const height = edge === 0 ? 0.2 : near ? 0.5 : 1.55
-    return { x, z: near ? 1.85 : -8, lift: pulse * height }
+    const x = reverse ? 0.54 + lane * 0.26 : 0.5 + lane * 0.38
+    const height = lane === 0 ? 0.2 : reverse ? 0.5 : 1.55
+    return { x, z: reverse ? 1.85 : -8, lift: pulse * height }
   }
   if (pattern === 'sway') {
-    const phase = t * Math.PI * 2 + index * 2
-    const x = 0.5 + lane * 0.285 + Math.sin(phase) * 0.075
-    const lift = (lane === 0 ? 0.12 : 0.65) * (1 + Math.cos(phase))
-    return { x, z: lane === -1 ? -6 : -2 + 2 * Math.cos(phase), lift }
+    const x = 0.51 + lane * 0.3 + swing * (lane === 0 ? 0.05 : 0.065)
+    const lift = (lane === 0 ? 0.12 : 0.65) * (1 + Math.cos(angle))
+    return { x, z: lane === -1 ? -6 : -2 + 2 * Math.cos(angle), lift }
   }
-  const z = -8 + 10.4 * (reverse ? 1 - t : t)
-  const x = 0.5 + lane * 0.33 + (z + 8) * (lane === -1 ? 0.012 : 0)
+  const progress = turn ? pulse : t
+  const depth = reverse ? 1 - progress : progress
+  const z = -8 + 10.4 * depth
+  const drift = 0.05 * swing * (lane === 0 ? 1 : 1 - depth)
+  const x = 0.515 + lane * 0.31 + drift + (lane === -1 ? 0.075 * depth : 0)
   return { x, z, lift: pulse * (lane === 0 ? 0.2 : 0.45) }
 }

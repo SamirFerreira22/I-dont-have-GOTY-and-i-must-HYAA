@@ -3,16 +3,30 @@ import assert from 'node:assert/strict'
 import { duration } from '../src/game/round.js'
 import { createWaves, position } from '../src/game/waves.js'
 
-test('cada ciclo alterna os quatro padrões e acelera até o fim da partida', () => {
-  const spawns = createWaves(() => 0.5)
-  const patterns = spawns.filter((s) => s.index === 0).map((s) => s.pattern)
-  assert.equal(spawns[0].start, 0)
-  assert.equal(spawns.at(-1).end, duration)
-  for (let i = 0; i < patterns.length; i += 4) {
-    assert.equal(new Set(patterns.slice(i, i + 4)).size, 4)
-  }
-  assert.ok(patterns.every((p, i) => p !== patterns[i - 1]))
-  assert.ok(spawns.at(-1).index > spawns[7].index)
+function seeded(seed) {
+  return () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+}
+
+test('combina movimentos simultâneos e varia o ritmo, as fileiras e as trajetórias', () => {
+  const spawns = createWaves(seeded(47))
+  const active = (time) => spawns.filter((s) => s.start <= time && time < s.end)
+  assert.ok(spawns.some((s) => new Set(active(s.start).map((a) => a.pattern)).size === 3))
+  assert.ok(spawns.some((s) => s.pattern === 'parade'))
+  assert.ok(spawns.filter((s) => s.start >= 45).length > spawns.filter((s) => s.start < 15).length)
+  assert.notEqual(spawns[1].start, spawns[2].start - spawns[1].start)
+  assert.notDeepEqual(spawns, createWaves(seeded(48)))
+  assert.deepEqual(spawns, createWaves(seeded(47)))
+})
+
+test('alguns alvos invertem a direção antes de desaparecer', () => {
+  const spawns = createWaves(seeded(8))
+  const rush = spawns.filter((s) => s.pattern === 'rush')
+  assert.ok(rush.some((s) => !s.turn))
+  const s = rush.find((s) => s.turn)
+  const start = position(s, s.start).z
+  const middle = position(s, (s.start + s.end) / 2).z
+  assert.ok(Math.abs(start - middle) > 10)
+  assert.ok(Math.abs(start - position(s, s.end).z) < 0.001)
 })
 
 test('o sorteio de 25% reserva uma única marcação por vez para a Navi', () => {
@@ -24,18 +38,22 @@ test('o sorteio de 25% reserva uma única marcação por vez para a Navi', () =>
   }
 })
 
-test('até três alvos dividem o palco e circulam entre o fundo e a frente', () => {
-  for (const value of [0, 0.49, 0.999]) {
-    const spawns = createWaves(() => value)
-    const depths = []
-    for (const [i, spawn] of spawns.entries()) {
-      if (i >= 3) assert.ok(spawn.start >= spawns[i - 3].end)
-      for (const t of [spawn.start, (spawn.start + spawn.end) / 2, spawn.end]) {
-        const { x, z, lift } = position(spawn, t)
-        assert.ok(x > 0.1 && x < 0.9 && lift >= 0)
-        depths.push(z)
+test('os três espaços respeitam os limites do palco e mantêm os centros separados', () => {
+  for (const random of [() => 0, () => 0.5, () => 0.999, seeded(5), seeded(76)]) {
+    const spawns = createWaves(random)
+    assert.equal(spawns[0].start, 0)
+    assert.equal(spawns.at(-1).end, duration)
+    for (const s of spawns) {
+      assert.ok(s.start + 0.8 <= s.end && s.end <= duration)
+      const others = spawns.filter((a) => a.index < s.index && a.end > s.start)
+      assert.ok(others.length < 3)
+      for (let time = s.start; time < s.end; time += 0.05) {
+        const { x, z, lift } = position(s, time)
+        assert.ok(x > 0.1 && x < 0.9 && z >= -8 && z < 2.5 && lift >= 0)
+        for (const a of others) {
+          if (time < a.end) assert.ok(Math.abs(x - position(a, time).x) >= 0.179)
+        }
       }
     }
-    assert.ok(Math.min(...depths) <= -8 && Math.max(...depths) >= 2)
   }
 })

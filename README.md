@@ -17,7 +17,7 @@ Para jogar a versão publicada, extraia `hyaa.zip` e abra `index.html` em um nav
 | Jogar pelo teclado | Setas para mirar e espaço para disparar |
 | Pausar e continuar | Esc ou botão de pausa |
 
-Na `develop`, os alvos atravessam o palco em fila, alternam entre os cantos e o centro, oscilam ou avançam e recuam. A cada cinco segundos, o padrão muda. A ordem varia entre partidas e o ritmo acelera a cada 15 segundos.
+Na `develop`, cada alvo segue seu próprio movimento. Enquanto um oscila, outro pode surgir em um canto ou avançar e mudar de direção no meio do caminho. Entre essas combinações, fileiras de três a cinco alvos atravessam o palco. Os intervalos entre aparições variam e o ritmo acelera a cada 15 segundos.
 
 Acerte a figura para ganhar 100 pontos ou o centro dourado para ganhar 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro interrompe a sequência.
 
