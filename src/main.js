@@ -1,5 +1,5 @@
 import { createScene } from './game/scene.js'
-import { duration, newRound, shoot } from './game/round.js'
+import { advance, newRound, shoot } from './game/round.js'
 import { enableSound, tone, feedback } from './ui/feedback.js'
 
 const $ = (selector) => document.querySelector(selector)
@@ -44,6 +44,7 @@ function start() {
     tone([392, 523, 784])
   }
   round = newRound()
+  game.start()
   screen('play')
   move(innerWidth / 2, innerHeight / 2)
   game.render(0, false, 0, pointer)
@@ -87,10 +88,13 @@ function move(x, y) {
 function fire() {
   if (mode !== 'play') return
   const { x, y } = pointer
-  const zone = game.fire(x, y)
-  const points = shoot(round, zone)
-  feedback(game.origin, x, y, points, zone === 'center')
-  if (sound) tone(zone === 'center' ? [659, 880, 1319] : points ? [523, 784] : [160, 95])
+  const { zone, bonus } = game.fire(x, y) ?? {}
+  const points = shoot(round, zone, bonus)
+  feedback(game.origin, x, y, points, zone === 'center', bonus)
+  if (sound) {
+    if (bonus) tone([784, 988, 1175, 1568])
+    else tone(zone === 'center' ? [659, 880, 1319] : points ? [523, 784] : [160, 95])
+  }
   hud()
 }
 
@@ -158,11 +162,11 @@ function frame(now) {
         pointer.y + step * (keys.has('ArrowDown') - keys.has('ArrowUp')),
       )
     const seconds = Math.ceil(round.time)
-    round.time = Math.max(0, round.time - delta)
+    advance(round, delta)
     if (Math.ceil(round.time) !== seconds) hud()
     if (!round.time) showDialog('end')
   }
-  game.render(mode === 'play' || mode === 'menu' ? delta : 0, mode === 'menu', duration - round.time, pointer)
+  game.render(mode === 'play' || mode === 'menu' ? delta : 0, mode === 'menu', round.targetTime, pointer)
   requestAnimationFrame(frame)
 }
 

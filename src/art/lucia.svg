@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="250" viewBox="0 0 200 250" stroke-linejoin="round" stroke-linecap="round">
+  <title>Lucia Caminos</title>
+  <defs>
+    <path id="outline" d="M42 129Q19 130 10 111L21 112Q7 95 20 67Q32 47 25 30Q48 0 81 16Q158 3 156 67Q173 72 160 91Q177 109 158 124Q181 132 184 169Q198 202 174 214L140 223Q100 259 60 223L26 214Q2 202 16 169Q18 144 42 129Z"/>
+  </defs>
+  <use href="#outline" fill="#fff3cf" stroke="#fff3cf" stroke-width="16"/>
+  <g fill="#1d192b" stroke="#1d192b" stroke-width="5">
+    <use href="#outline"/>
+    <path fill="#452a32" d="M75 31Q49 36 49 78Q41 100 59 117Q27 139 12 112Q25 115 27 110Q9 87 24 63Q36 44 27 31Q45 7 76 18Z"/>
+    <path fill="#845044" stroke="none" d="M36 34Q44 18 64 21L49 26L53 27ZM27 71L36 49L39 65L28 86L27 79L21 95ZM20 118L35 116L39 122Z"/>
+    <path fill="#ef353b" d="M51 40Q49 20 74 13L87 25L63 49Z"/>
+    <path fill="#e5a061" d="M80 109L42 129Q18 144 16 169Q2 202 26 214L60 223H140L174 214Q198 202 184 169Q181 132 158 124L120 109Z"/>
+    <path fill="#b35b3b" stroke="none" d="M15 185L34 152L29 176L49 151L152 145L173 177L165 151L186 186L178 207L140 220H60L23 207Z"/>
+    <path d="M36 126L56 117L71 147H129L144 117L164 126Q145 148 158 178L145 217H55L42 178Q55 148 36 126Z"/>
+    <path fill="#575368" stroke="none" d="M43 128L53 123L57 146ZM157 128L148 123L144 146Z"/>
+    <path fill="#ef2636" d="M65 107L106 102L144 108L170 116L150 127L161 147L132 137L99 156L57 129Z"/>
+    <path fill="#9f2235" stroke="none" d="M65 117L109 134L137 116L102 123ZM134 125L147 118L144 128L154 140Z"/>
+    <path fill="none" stroke="#fff4ce" stroke-width="2.5" d="M75 132Q57 128 65 121Q69 119 69 124M124 128Q134 118 135 128Q134 132 130 129M148 118L155 117M142 132L147 136M79 128H80"/>
+    <path fill="#432934" d="M47 71Q39 16 97 14Q155 11 156 69L144 90H57Z"/>
+    <path fill="#825043" stroke="none" d="M56 51Q65 24 94 20L68 36L75 35ZM108 20Q139 24 149 57L131 34L135 44Z"/>
+    <path fill="none" stroke="#bf7953" stroke-width="2.5" d="M100 17V39"/>
+    <path fill="#eaa567" d="M53 71Q33 61 42 82Q48 93 57 91Q64 107 91 120Q100 124 109 120Q136 107 143 91Q152 93 158 82Q167 61 147 71L141 51Q124 34 100 40Q76 34 59 51Z"/>
+    <path fill="#b45939" stroke="none" d="M46 74L54 78L54 86ZM154 74L146 78L146 86ZM59 87L72 94L79 104L101 120Q77 112 59 87ZM140 90L131 98L136 88L130 83ZM63 65L63 54L79 43L65 49ZM134 59L120 43L138 53Z"/>
+    <g id="hoop" fill="none">
+      <ellipse cx="47" cy="104" rx="12" ry="17" stroke-width="10"/>
+      <ellipse cx="47" cy="104" rx="12" ry="17" stroke="#ffbd25"/>
+      <path stroke="#fff4ab" stroke-width="2.5" d="M35 104Q35 94 43 89M47 120L52 118"/>
+    </g>
+    <use href="#hoop" transform="translate(200 0) scale(-1 1)"/>
+    <g id="eye">
+      <path stroke-width="2" d="M60 60Q69 49 79 54L93 61Q98 65 88 65L73 58Z"/>
+      <path fill="#fff7dc" stroke-width="3.5" d="M61 67Q78 65 91 74Q77 90 61 67Z"/>
+      <circle cx="77" cy="73" r="6.25" fill="#85402c" stroke-width="2"/>
+      <circle cx="77" cy="72.5" r="3.5" stroke="none"/>
+      <circle cx="79.5" cy="71" r="2.1" stroke="none" fill="#fff"/>
+      <path d="M60 65Q68 70 74 68L68 71Z" stroke-width="2"/>
+    </g>
+    <use href="#eye" transform="translate(200 0) scale(-1 1)"/>
+    <path fill="#b45939" stroke="none" d="M94 89L100 79L103 87L107 89L100 93Z"/>
+    <circle cx="125" cy="90" r="1.9" stroke="none"/>
+    <path fill="#b7343f" stroke="#63212c" stroke-width="2.5" d="M82 99L96 98L101 99L106 97L119 96Q102 119 82 99Z"/>
+    <path fill="none" stroke-width="2.7" d="M82 99Q101 105 119 96"/>
+    <path fill="none" stroke="#ffb384" stroke-width="2" d="M98 106H104"/>
+    <circle cx="100" cy="183" r="57" fill="#f43833"/>
+    <circle cx="100" cy="183" r="37" stroke="#fff5dc" stroke-width="15" fill="none"/>
+    <circle cx="100" cy="183" r="15" fill="#ffc733" stroke-width="4"/>
+    <path fill="#fff8ac" stroke="none" d="M90 184Q91 173 102 173L99 178L94 179Z"/>
+    <g id="hand">
+      <path fill="#b85d40" d="M22 185L38 166L50 163L56 200L31 209"/>
+      <path fill="#eaa567" stroke-width="4" d="M34 176L54 168Q65 167 61 177Q68 180 63 188Q68 195 59 200L45 204L38 198L39 190L35 184Z"/>
+      <path fill="none" stroke-width="3.5" d="M42 182L61 177M45 193L63 188"/>
+      <path fill="#ffdac5" stroke="none" d="M51 173L59 171L58 175L52 176ZM53 183L61 181L60 185L54 186ZM53 194L61 192L60 196L54 197Z"/>
+    </g>
+    <use href="#hand" transform="translate(200 0) scale(-1 1)"/>
+  </g>
+</svg>

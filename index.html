@@ -11,13 +11,16 @@
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="trophy" viewBox="0 0 48 48">
-      <path d="M13 10H4q0 16 14 16m17-16h9q0 16-14 16" fill="none" stroke="#ffbe18" stroke-width="4"/>
-      <path fill="#ff9e15" d="M21 26h6v8l7 4v4H14v-4l7-4z"/>
-      <path fill="#ffdf38" d="M10 5h28q-1 25-14 25T10 5"/>
-      <path fill="#ffa214" d="M24 30Q34 26 33 5h5q-2 25-14 25"/>
-      <path stroke="#fff9a6" stroke-width="4" stroke-linecap="round" d="M10 5h28M15 10l1 6"/>
-      <path fill="#ff9a00" d="m25 10 2 5 5 1-4 3 1 6-5-3-4 2 1-5-3-4h5z"/>
-      <path stroke="#ffe86b" stroke-width="4" stroke-linecap="round" d="M14 41h20"/>
+      <g id="trophy-wing">
+        <path fill="#708eac" stroke="#deefff" stroke-width="1.6" stroke-linejoin="round" d="M3 2L20 17L21 28L11 23L10 19L8 18L7 13L5 11Z"/>
+        <path fill="#cfecff" d="M3 2L20 17L20 21L6 9ZM8 15L20 23L20 25Z"/>
+        <path fill="#fff" d="M3 2L20 17L11 12Z"/>
+      </g>
+      <use href="#trophy-wing" transform="translate(48 0) scale(-1 1)"/>
+      <path fill="#496184" stroke="#f5fcff" stroke-width="1.5" stroke-linejoin="round" d="M21 10L24 8L27 10V14L26 16L30 15L29 23L27 32L31 38L30 46H18L17 38L21 32L19 23L18 15L22 16L21 14Z"/>
+      <path fill="#b2d1ec" d="M21 10L24 8L27 10L24 11L22 15ZM18 15L24 20L30 15L29 23L24 28L19 23ZM21 32L24 35L27 32L31 38L24 43L17 38Z"/>
+      <path fill="#172641" d="M24 11L27 10L24 16ZM19 23L24 20L29 23L24 22L24 28ZM24 35L27 32L24 43L21 32ZM18 39L24 43L30 39L27 45H21Z"/>
+      <path fill="#fff" d="M18 15L24 20L19 23ZM24 22L29 23L24 28ZM21 32L24 28V35ZM17 38L21 32L20 40Z"/>
     </symbol>
     <symbol id="play" viewBox="0 0 32 32"><path d="M5 5Q5 0 10 3L29 14Q32 16 29 18L10 29Q5 32 5 27Z"/></symbol>
     <symbol id="sound" viewBox="0 0 32 32">
@@ -31,7 +34,7 @@
     <symbol id="star" viewBox="0 0 32 40"><path d="M16 0Q18 18 32 20Q18 22 16 40Q14 22 0 20Q14 18 16 0"/></symbol>
   </svg>
   <main data-mode="menu">
-    <canvas id="game" aria-label="Campo de tiro ao alvo 3D"></canvas>
+    <canvas id="game" aria-label="Link com o escudo Deku nas costas e o estilingue diante dos alvos de Lucia e Jason no Peacock Theater"></canvas>
     <div id="effects" aria-hidden="true"></div>
     <header>
       <div class="badge">
@@ -88,10 +91,11 @@
     <dialog aria-labelledby="heading">
       <h2 id="heading"></h2>
       <div id="instructions">
-        <p>O júri entregou o GOTY de 2026 à dupla de pilotos. A raposa pediu uma revanche no tiro ao alvo! Você tem <b>60 segundos</b>.</p>
-        <p>Clique ou toque no alvo para atirar. No teclado, mire com as setas e use a barra de espaço.</p>
-        <p>Cada acerto vale <b>100 pontos</b>. No centro, vale <b>200</b>. Emende acertos para multiplicar os pontos até <b>5×</b>.</p>
-        <p>Pressione Esc para pausar ou voltar.</p>
+        <p>GTA VI levou o GOTY e Link quer revanche! Acerte os alvos de Lucia e Jason em <b>60 segundos</b>.</p>
+        <p>Clique ou toque para disparar. No teclado, mire com as setas e dispare com a barra de espaço. Use Esc para pausar.</p>
+        <p>A figura vale <b>100 pontos</b> e o centro vale <b>200</b>. Emende acertos para chegar ao combo de <b>5×</b>.</p>
+        <p>Cada acerto soma <b>1%</b> da velocidade inicial. No centro, o <b>HYAA!</b> soma <b>2%</b>. O limite é <b>1,4×</b>.</p>
+        <p>O alvo sob a <b>Navi vermelha</b> vale o triplo dos pontos, incluindo o combo!</p>
       </div>
       <p id="result"></p>
       <button class="primary" id="continue"></button>

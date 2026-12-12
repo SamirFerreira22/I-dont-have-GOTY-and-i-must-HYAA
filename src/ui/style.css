@@ -16,6 +16,12 @@
 body, h1, h2, p { margin: 0 }
 main, #game, #effects, #menu { position: absolute; inset: 0; overflow: hidden }
 main { touch-action: none }
+#young-link { position: absolute; bottom: 0; left: 0; width: 0; overflow: visible; pointer-events: none }
+[data-mode=menu] #young-link { z-index: 1 }
+#navi-badge { display: none }
+#navi.bonus #navi-badge { display: block }
+#navi.bonus > circle:first-child { fill: url(#navi-red) }
+#navi.bonus #wings { fill: #fff2ed; stroke: #ff4a53 }
 .symbols { display: none }
 svg { display: block; fill: currentColor }
 button {
@@ -118,7 +124,14 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
   padding: 0 .6em;
 }
 #timer.low { color: #ff9060 }
-#combo { top: 12%; color: var(--gold); font-size: clamp(21px,4vh,40px); margin: 16px 0 }
+#combo {
+  top: max(12vh,76px);
+  left: 3.5vw;
+  translate: none;
+  color: var(--gold);
+  font-size: clamp(20px,3.6vh,36px);
+  margin: 0;
+}
 [data-mode=play] #game { cursor: none }
 #aim {
   position: absolute;
@@ -138,15 +151,26 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
   box-shadow: 0 0 0 2px #15243b, 0 -16px white, 0 16px white, 16px 0 white, -16px 0 white;
 }
 .pop, .spark, .trail { position: absolute; margin: 0; translate: -50% -50% }
-.pop { color: #ffdf39; font-size: clamp(22px,4.5vh,52px); animation: pop .72s ease-out forwards }
+.pop { color: #ffdf39; font-size: clamp(22px,min(4.5vh,7vw),52px); white-space: nowrap; animation: pop .72s ease-out forwards }
+.pop.bonus { color: #fff4be; -webkit-text-stroke-color: #be0729 }
 .spark { background: #ffec67; width: 10px; height: 16px; animation: burst .44s forwards }
 .trail {
-  height: 6px;
-  translate: 0;
+  height: 10px;
+  translate: 0 -50%;
   transform-origin: left;
-  background: linear-gradient(90deg,transparent,#ffffce);
+  background: linear-gradient(90deg,transparent 10%,#ffce615e);
   filter: drop-shadow(0 0 3px orange);
   animation: fly .16s ease-out forwards;
+}
+.trail::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  right: 0;
+  border-radius: 50%;
+  background: #fff6a4;
+  box-shadow: 0 0 4px #ffca24;
 }
 @keyframes pop {
   0% { transform: scale(.4) }
@@ -155,9 +179,9 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
 }
 @keyframes burst { to { transform: translate(var(--dx),var(--dy)) rotate(250deg); opacity: 0 } }
 @keyframes fly {
-  from { clip-path: inset(0 100% 0 0) }
-  65% { clip-path: inset(0 0 0 55%) }
-  to { clip-path: inset(0 0 0 100%); opacity: 0 }
+  from { width: 0 }
+  68% { clip-path: inset(-4px -4px -4px 62%) }
+  to { clip-path: inset(-4px -4px -4px 100%); opacity: 0 }
 }
 dialog {
   width: min(440px,92vw);
@@ -182,10 +206,19 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   #hint { max-width: 82%; font-size: clamp(17px, 4vw, 25px); margin-top: 20px }
   .badge { gap: 6px; padding: 0 12px 0 7px }
   .actions { gap: 7px }
-  #combo { top: 10% }
+  #combo { top: max(10%,76px) }
 }
 @media (max-height: 520px) {
+  dialog:has(#instructions:not([hidden])) {
+    width: min(680px,92vw);
+    padding: 12px 20px;
+  }
+  dialog h2 { font-size: 28px }
+  dialog p { margin-top: 8px; font-size: 15px }
+  dialog .primary { height: 44px; margin: 12px 0 8px }
   header { --unit: 40px; top: 10px }
+  #combo { top: 60px }
+  @media (min-width: 620px) { #combo { top: 18px; left: calc(2.6vw + 122px) } }
   .badge { padding: 0 12px 0 6px; gap: 4px }
   .primary { width: 170px; height: 48px; font-size: 25px }
   #hint { font-size: 16px; margin-top: 16px }

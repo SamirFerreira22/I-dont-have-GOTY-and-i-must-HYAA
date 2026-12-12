@@ -1,60 +1,77 @@
-# I don't have GOTY and i must HYAA!
+<h1 align="center">I don't have GOTY and i must HYAA!</h1>
 
-[![CI](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml/badge.svg)](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions/workflows/ci.yml)
-[**Baixar a última versão**](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/releases/latest/download/hyaa.zip)
+<p align="center">Um minigame de estilingue no navegador. Link tem 60 segundos para acertar os alvos de Lucia e Jason no palco do Peacock Theater.</p>
 
-O júri deu o GOTY de 2026 a uma dupla de pilotos. A raposa pediu uma revanche. Tem 60 segundos, um arco e um campo cheio de alvos de papelão.
+<p align="center">
+  <a href="#como-jogar">Como jogar</a> ·
+  <a href="#como-funciona">Como funciona</a> ·
+  <a href="#desenvolvimento">Desenvolvimento</a> ·
+  <a href="#créditos">Créditos</a>
+</p>
 
-![Raposa arqueira mirando em três alvos, com um castelo ao fundo](docs/menu.png)
+<p align="center">
+  <img src="docs/menu.png" width="800" alt="Link criança com o escudo Deku e Navi diante dos alvos de Lucia e Jason no Peacock Theater">
+</p>
 
 ## Como jogar
 
-Extraia `hyaa.zip` e abra `index.html` em um navegador com WebGL 2. O jogo funciona offline e guarda seu recorde no navegador quando o armazenamento local está disponível.
+O jogo funciona offline em navegadores com WebGL 2, no computador ou no celular.
 
-| Ação | Controle |
-| --- | --- |
-| Mirar e disparar | Clique ou toque no alvo |
-| Jogar pelo teclado | Setas para mirar e espaço para disparar |
-| Pausar e continuar | Esc ou botão de pausa |
+1. Baixe [hyaa.zip](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/releases/latest/download/hyaa.zip), extraia o arquivo e abra `index.html`.
+2. Selecione **Jogar**. Clique ou toque no alvo para disparar. No teclado, mire com as setas e dispare com a barra de espaço.
+3. Use **Esc** ou o botão de pausa para interromper a partida. Ao terminar, confira a pontuação e tente superar seu recorde.
 
-Acerte a figura para ganhar 100 pontos ou o centro dourado para ganhar 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro interrompe a sequência.
+> **Dica**
+>
+> Quando Navi ficar vermelha, acerte o alvo abaixo dela. Ele vale o triplo, incluindo o combo. Com um combo de 2×, um acerto no centro rende 1.200 pontos.
+
+## Como funciona
+
+Cada acerto vale 100 pontos. No centro dourado, o **HYAA!** vale 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro encerra o combo. O recorde fica salvo no navegador quando o armazenamento local está disponível.
+
+Os alvos aparecem em fileiras ou combinam movimentos diferentes. Cada acerto comum acrescenta 1% da velocidade inicial e cada HYAA acrescenta 2%. A velocidade chega a 1,4×, permanece a mesma ao errar e volta ao normal no início da próxima partida.
+
+Cada aparição elegível tem 25% de chance de receber o bônus. Navi acompanha um alvo por vez e Link sorri quando você o acerta.
+
+<p align="center">
+  <img src="docs/bonus.png" width="800" alt="Navi vermelha com a marca de 3× sobre o alvo de Jason durante uma partida">
+</p>
 
 ## Desenvolvimento
 
-Use Node.js 24 e npm. Para iniciar o servidor de desenvolvimento, execute na raiz do projeto
+O projeto usa JavaScript, Three.js e Vite. Para desenvolver, instale o Node.js 24 com npm.
+
+### Código-fonte
+
+- Interface, controles e cronômetro. [index.html](index.html) · [main.js](src/main.js) · [style.css](src/ui/style.css)
+- Pontuação, velocidade, movimentos e detecção de acertos. [round.js](src/game/round.js) · [waves.js](src/game/waves.js) · [scene.js](src/game/scene.js)
+- Cenário, personagens e animações. [theater.js](src/art/theater.js) · [link.js](src/art/link.js) · [Ilustrações](src/art/)
+- Efeitos visuais e sons. [feedback.js](src/ui/feedback.js)
+
+### Compilar o jogo
+
+Na raiz do projeto, instale as dependências e gere a versão offline.
 
 ```sh
 npm ci
+npm run build
+```
+
+A compilação gera `dist/index.html` com as ilustrações, os sons, as fontes e as licenças incorporados.
+
+### Prévia e testes
+
+Com as dependências instaladas, execute os testes e inicie o servidor de desenvolvimento.
+
+```sh
+npm test
 npm run dev
 ```
 
-- `npm test` executa os testes das regras de pontuação e da mira.
-- `npm run build` gera `dist/index.html` com modelos, ilustrações, fontes, sons e licenças incorporados.
-- `npm run preview` serve a versão compilada via HTTP.
-
-| Caminho | Conteúdo |
-| --- | --- |
-| `index.html` | Interface, logotipo e ícones |
-| `src/main.js` | Telas, controles e cronômetro |
-| `src/game/` | Regras da partida, câmera, movimento e detecção dos acertos |
-| `src/art/` | Modelos em Three.js e ilustrações SVG |
-| `src/ui/` | Estilos, animações de acerto e sons sintetizados com Web Audio |
-| `test/` | Testes com o executor nativo do Node.js |
-| `.github/workflows/ci.yml` | Validação e publicação das releases |
-
-## Versões e releases
-
-Cada pull request e push em `main` passa pelos testes e pelo build no [GitHub Actions](https://github.com/SamirFerreira22/I-dont-have-GOTY-and-i-must-HYAA/actions). Tags no formato `vMAJOR.MINOR.PATCH` também publicam uma release com `hyaa.zip` após as verificações.
-
-Para lançar uma correção a partir da `main` atualizada e sem alterações pendentes, execute
-
-```sh
-npm version patch
-git push origin main --follow-tags
-```
+Abra o endereço exibido no terminal. Para conferir a versão compilada, use `npm run preview` ou abra `dist/index.html` sem conexão com a internet.
 
 ## Créditos
 
 Projeto de portfólio gratuito, educacional e sem fins lucrativos. O resultado da premiação faz parte da piada. A inspiração vem do minigame de tiro ao alvo de *The Legend of Zelda: Ocarina of Time* e da rivalidade imaginária com *Grand Theft Auto VI*. As franquias pertencem aos respectivos titulares. Este projeto é independente.
 
-A raposa, a dupla de pilotos, as ilustrações e o cenário foram criados para este jogo. Os modelos são gerados por código, sem arquivos de outras franquias. A renderização usa [Three.js](https://threejs.org/) (MIT). [Lilita One](https://fontsource.org/fonts/lilita-one) e [Nunito Sans](https://fontsource.org/fonts/nunito-sans) são distribuídas pelo Fontsource sob a SIL Open Font License 1.1.
+Link, Navi e o escudo Deku pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. As ilustrações dos personagens e do troféu do The Game Awards foram reinterpretadas a partir das referências fornecidas para o projeto. O cenário é uma versão estilizada do [Peacock Theater](https://www.peacocktheater.com/), em Los Angeles.
