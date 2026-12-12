@@ -32,19 +32,21 @@ function effect(name, x, y) {
   return el
 }
 
-export function feedback(origin, x, y, points, center) {
+export function feedback(origin, x, y, points, center, bonus) {
   const dx = x - origin.x,
     dy = y - origin.y
   const trail = effect('trail', origin.x, origin.y)
   trail.style.width = Math.hypot(dx, dy) + 'px'
   trail.style.rotate = Math.atan2(dy, dx) + 'rad'
   if (!points) return
-  const label = effect('pop', x, y)
-  label.textContent = (center ? 'HYAA! ' : '') + '+' + points
+  const label = effect(bonus ? 'pop bonus' : 'pop', x, y)
+  label.textContent = (bonus ? 'BÔNUS! ' : center ? 'HYAA! ' : '') + '+' + points
+  const padding = label.offsetWidth * 0.66
+  label.style.left = Math.max(padding, Math.min(innerWidth - padding, x)) + 'px'
   for (let i = 0; i < 12; i++) {
     const spark = effect('spark', x, y)
     spark.style.setProperty('--dx', Math.sin((i * Math.PI) / 6) * 95 + 'px')
     spark.style.setProperty('--dy', Math.cos((i * Math.PI) / 6) * 95 + 'px')
-    if (i % 2) spark.style.background = '#fff'
+    if (i % 2) spark.style.background = bonus ? '#ff3046' : '#fff'
   }
 }

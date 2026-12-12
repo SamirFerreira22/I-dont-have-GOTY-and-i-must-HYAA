@@ -17,7 +17,13 @@ Para jogar a versão publicada, extraia `hyaa.zip` e abra `index.html` em um nav
 | Jogar pelo teclado | Setas para mirar e espaço para disparar |
 | Pausar e continuar | Esc ou botão de pausa |
 
+Na `develop`, os alvos atravessam o palco em fila, alternam entre os cantos e o centro, oscilam ou avançam e recuam. A cada cinco segundos, o padrão muda. A ordem varia entre partidas e o ritmo acelera a cada 15 segundos.
+
 Acerte a figura para ganhar 100 pontos ou o centro dourado para ganhar 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro interrompe a sequência.
+
+**Siga a Navi vermelha.** Quando ela paira sobre um alvo com a marca de 3×, o acerto vale o triplo, incluindo o combo. Com um combo de 2×, o centro desse alvo rende 1.200 pontos. A chance é de 25% a cada aparição elegível. O sorteio fica suspenso até 0,3 segundo depois do fim previsto do alvo anterior com bônus.
+
+![Navi vermelha indica o alvo que vale o triplo no palco do Peacock Theater](docs/bonus.png)
 
 ## Desenvolvimento
 
@@ -28,7 +34,7 @@ npm ci
 npm run dev
 ```
 
-- `npm test` executa os testes das regras de pontuação e da mira.
+- `npm test` verifica a pontuação, os bônus, a mira e as sequências de alvos.
 - `npm run build` gera `dist/index.html` com modelos, ilustrações, fontes, sons e licenças incorporados.
 - `npm run preview` serve a versão compilada via HTTP.
 
@@ -59,6 +65,6 @@ git push origin main --follow-tags
 
 Projeto de portfólio gratuito, educacional e sem fins lucrativos. O resultado da premiação faz parte da piada. A inspiração vem do minigame de tiro ao alvo de *The Legend of Zelda: Ocarina of Time* e da rivalidade imaginária com *Grand Theft Auto VI*. As franquias pertencem aos respectivos titulares. Este projeto é independente.
 
-Os personagens foram reinterpretados a partir de referências fornecidas para o projeto. Link e Navi pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. O cenário é uma interpretação estilizada do [Peacock Theater](https://www.peacocktheater.com/), inspirada também em [imagens do palco da premiação](https://www.videogameschronicle.com/features/opinion/the-game-awards-was-one-of-the-best-but-it-should-do-more/).
+Os personagens, o escudo Deku e o troféu do The Game Awards foram reinterpretados a partir de referências fornecidas para o projeto. Link e Navi pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. O cenário é uma interpretação estilizada do [Peacock Theater](https://www.peacocktheater.com/), inspirada também em [imagens do palco da premiação](https://www.videogameschronicle.com/features/opinion/the-game-awards-was-one-of-the-best-but-it-should-do-more/).
 
 A renderização usa [Three.js](https://threejs.org/) (MIT). [Lilita One](https://fontsource.org/fonts/lilita-one) e [Nunito Sans](https://fontsource.org/fonts/nunito-sans) são distribuídas pelo Fontsource sob a SIL Open Font License 1.1.

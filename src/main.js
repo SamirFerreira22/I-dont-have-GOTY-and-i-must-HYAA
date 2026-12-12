@@ -44,6 +44,7 @@ function start() {
     tone([392, 523, 784])
   }
   round = newRound()
+  game.start()
   screen('play')
   move(innerWidth / 2, innerHeight / 2)
   game.render(0, false, 0, pointer)
@@ -87,10 +88,13 @@ function move(x, y) {
 function fire() {
   if (mode !== 'play') return
   const { x, y } = pointer
-  const zone = game.fire(x, y)
-  const points = shoot(round, zone)
-  feedback(game.origin, x, y, points, zone === 'center')
-  if (sound) tone(zone === 'center' ? [659, 880, 1319] : points ? [523, 784] : [160, 95])
+  const { zone, bonus } = game.fire(x, y) ?? {}
+  const points = shoot(round, zone, bonus)
+  feedback(game.origin, x, y, points, zone === 'center', bonus)
+  if (sound) {
+    if (bonus) tone([784, 988, 1175, 1568])
+    else tone(zone === 'center' ? [659, 880, 1319] : points ? [523, 784] : [160, 95])
+  }
   hud()
 }
 

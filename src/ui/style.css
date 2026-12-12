@@ -16,8 +16,12 @@
 body, h1, h2, p { margin: 0 }
 main, #game, #effects, #menu { position: absolute; inset: 0; overflow: hidden }
 main { touch-action: none }
-#young-link { position: absolute; bottom: 0; left: 0; overflow: visible; pointer-events: none }
+#young-link { position: absolute; bottom: 0; left: 0; width: 0; overflow: visible; pointer-events: none }
 [data-mode=menu] #young-link { z-index: 1 }
+#navi-badge { display: none }
+#navi.bonus #navi-badge { display: block }
+#navi.bonus > circle:first-child { fill: url(#navi-red) }
+#navi.bonus #wings { fill: #fff2ed; stroke: #ff4a53 }
 .symbols { display: none }
 svg { display: block; fill: currentColor }
 button {
@@ -120,7 +124,14 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
   padding: 0 .6em;
 }
 #timer.low { color: #ff9060 }
-#combo { top: 12%; color: var(--gold); font-size: clamp(21px,4vh,40px); margin: 16px 0 }
+#combo {
+  top: max(12vh,76px);
+  left: 3.5vw;
+  translate: none;
+  color: var(--gold);
+  font-size: clamp(20px,3.6vh,36px);
+  margin: 0;
+}
 [data-mode=play] #game { cursor: none }
 #aim {
   position: absolute;
@@ -140,7 +151,8 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
   box-shadow: 0 0 0 2px #15243b, 0 -16px white, 0 16px white, 16px 0 white, -16px 0 white;
 }
 .pop, .spark, .trail { position: absolute; margin: 0; translate: -50% -50% }
-.pop { color: #ffdf39; font-size: clamp(22px,4.5vh,52px); animation: pop .72s ease-out forwards }
+.pop { color: #ffdf39; font-size: clamp(22px,min(4.5vh,7vw),52px); white-space: nowrap; animation: pop .72s ease-out forwards }
+.pop.bonus { color: #fff4be; -webkit-text-stroke-color: #be0729 }
 .spark { background: #ffec67; width: 10px; height: 16px; animation: burst .44s forwards }
 .trail {
   height: 10px;
@@ -194,11 +206,12 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   #hint { max-width: 82%; font-size: clamp(17px, 4vw, 25px); margin-top: 20px }
   .badge { gap: 6px; padding: 0 12px 0 7px }
   .actions { gap: 7px }
-  #combo { top: 10% }
+  #combo { top: max(10%,76px) }
 }
 @media (max-height: 520px) {
   header { --unit: 40px; top: 10px }
-  #combo { top: 46px; left: 4vw; translate: 0; margin: 14px 0 }
+  #combo { top: 60px }
+  @media (min-width: 620px) { #combo { top: 18px; left: calc(2.6vw + 122px) } }
   .badge { padding: 0 12px 0 6px; gap: 4px }
   .primary { width: 170px; height: 48px; font-size: 25px }
   #hint { font-size: 16px; margin-top: 16px }

@@ -4,14 +4,14 @@ export function newRound() {
   return { time: duration, score: 0, streak: 0, multiplier: 1, hits: 0, shots: 0 }
 }
 
-export function shoot(round, hit) {
+export function shoot(round, hit, bonus = false) {
   if (round.time <= 0) return 0
   round.shots++
   round.streak = hit ? round.streak + 1 : 0
   round.multiplier = Math.min(5, 1 + Math.floor(round.streak / 3))
   if (!hit) return 0
   round.hits++
-  const points = (hit === 'center' ? 200 : 100) * round.multiplier
+  const points = (hit === 'center' ? 200 : 100) * round.multiplier * (bonus ? 3 : 1)
   round.score += points
   return points
 }

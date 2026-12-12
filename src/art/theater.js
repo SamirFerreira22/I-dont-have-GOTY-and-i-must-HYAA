@@ -80,29 +80,6 @@ function awards(ctx, h) {
   ctx.fillText('GOTY', 500, y)
 }
 
-function marquee(ctx, h) {
-  ctx.fillStyle = '#140f3d'
-  ctx.fillRect(0, 0, 1000, h)
-  glow(ctx, 820, 0, 640, '#5b2494')
-  glow(ctx, 110, h, 625, '#49229c')
-  ctx.strokeStyle = '#faba65'
-  ctx.lineWidth = 6
-  ctx.strokeRect(11, 11, 978, h - 22)
-  ctx.strokeStyle = '#ff905b66'
-  ctx.strokeRect(28, 28, 944, h - 56)
-  ctx.fillStyle = '#ffcf64'
-  const star = new Path2D('M0 -45 L10 -10 47 0 10 10 0 45 -10 10 -47 0 -10 -10 Z')
-  for (const y of [h * 0.18, h * 0.82]) {
-    ctx.save()
-    ctx.translate(500, y)
-    ctx.fill(star)
-    ctx.fillRect(-295, -4, 225, 8)
-    ctx.fillRect(70, -4, 225, 8)
-    ctx.restore()
-  }
-  awards(ctx, h)
-}
-
 function floor(ctx, h) {
   ctx.fillStyle = '#10102e'
   ctx.fillRect(0, 0, 1000, h)
@@ -202,7 +179,7 @@ export function theater(scene) {
     strip = 0xffbb50
   panel(group, 50, 32, 0, -0.01, -5, floor).rotation.x = -Math.PI / 2
   panel(group, 23.6, 10.4, 0, 6.2, -17.5, screen)
-  const title = panel(group, 9.6, 4.4, 0, 6.57, -17.43, awards)
+  const title = panel(group, 9.6, 4.4, 0, 8.6, -17.43, awards)
   title.material.transparent = true
   for (let i = 0; i < 5; i++) {
     const y = i * 0.28,
@@ -222,7 +199,6 @@ export function theater(scene) {
   }
 
   for (const side of [-1, 1]) {
-    panel(group, 7.65, 5.05, side * 14.73, 7.1, -16.25, marquee).rotation.y = -side * 0.29
     for (let i = 0; i < 9; i++) {
       const x = side * (11.1 + i * 1.1)
       box(i % 2 ? plum : navy, x, 6, -18.7, 1.1, 13, 0.65)
@@ -257,7 +233,8 @@ export function theater(scene) {
   const beams = lights(group)
   group.animate = (time, menu) => {
     title.visible = !menu
-    title.scale.x = Math.min(1.23, 1 / group.scale.x)
+    const size = innerHeight < 520 ? 0.8 : 1
+    title.scale.set(size * Math.min(1.23, 1 / group.scale.x), size, 1)
     beams.forEach((beam, i) => {
       beam.rotation.z = beam.userData.tilt + Math.sin(time * 0.74 + i) * 0.14
     })

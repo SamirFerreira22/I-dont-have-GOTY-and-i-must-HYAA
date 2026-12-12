@@ -10,6 +10,15 @@ test('o centro vale o dobro e o terceiro acerto inicia o combo', () => {
   assert.equal(round.score, 700)
 })
 
+test('o bônus triplica a figura e o centro com o combo, sem alterar o próximo acerto', () => {
+  const round = newRound()
+  assert.equal(shoot(round, 'body', true), 300)
+  assert.equal(shoot(round, 'center'), 200)
+  assert.equal(shoot(round, 'center', true), 1200)
+  assert.equal(shoot(round, 'body'), 200)
+  assert.equal(round.score, 1900)
+})
+
 test('o multiplicador tem limite e um erro interrompe a sequência', () => {
   const round = newRound()
   for (let i = 0; i < 18; i++) shoot(round, 'body')
