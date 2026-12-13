@@ -109,14 +109,6 @@ h1 {
 }
 .title-type { stroke: var(--ink); stroke-width: 20px; paint-order: stroke; filter: drop-shadow(0 8px var(--ink)) }
 .title-shout { stroke-width: 16px; filter: drop-shadow(0 5px #ef5918) drop-shadow(0 6px var(--ink)) drop-shadow(0 0 14px #ff771d65) }
-.title-flame {
-  transform-box: fill-box;
-  transform-origin: center bottom;
-  animation: flicker .92s ease-in-out infinite alternate;
-}
-.title-flame:nth-child(2n) { animation-delay: -.47s }
-.title-flame:nth-child(3) { animation-delay: -.68s }
-@keyframes flicker { to { transform: scale(.93, 1.16) skewX(-5deg); opacity: .84 } }
 .floating { animation: float-letter 3.6s ease-in-out infinite }
 .floating:nth-child(2n) { animation-delay: -.7s }
 .floating:nth-child(3) { animation-delay: -1.4s }

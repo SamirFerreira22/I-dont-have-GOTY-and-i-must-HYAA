@@ -14,18 +14,20 @@
       <path d="M62 69Q48 90 53 106M84 86Q100 77 113 85M127 106Q137 127 112 147L77 174" fill="none" stroke="#ef8862" stroke-width="2.6"/>
     </g>
     <g id="kokiri-sword" stroke="#19192e" stroke-width="5" stroke-linejoin="round">
-      <path fill="#97643d" d="M34 176H53L53 228 44 237 33 227Z"/>
-      <path d="m35 186 16-5m-16 14 16-5m-16 14 16-5m-16 14 16-5m-16 14 16-5" fill="none" stroke="#cf9c67" stroke-width="3"/>
-      <path fill="#9397a1" d="M33 220 52 220 57 230 47 239 35 239 28 230Z"/>
-      <path fill="#d4d9d5" stroke="none" d="m33 223 18 0-8 5-11 1Z"/>
       <path fill="#a4a9a4" d="M28 166 24 146 29 134 25 118 30 97 27 80 31 54 39 33Q47 16 62 4L65 31 68 54 66 75 60 98 62 121 52 135 53 154 47 166Z"/>
       <path fill="#e7e7d7" stroke="none" d="M29 143 34 127 30 118 35 96 32 81 36 56 43 36 60 10 56 35 48 66 44 93 46 119 41 138 42 159 33 160Z"/>
       <path fill="#727870" stroke="none" d="M61 26 65 54 63 75 56 97 58 120 48 135 49 151 46 161 41 160 42 140 48 118 45 93 51 64Z"/>
       <path d="M39 78Q33 76 39 61 48 39 57 28 47 49 47 67 46 85 38 85 34 84 35 81M54 78Q58 71 58 54M39 93Q52 96 41 107L33 114Q40 118 42 111M49 124Q41 131 43 139M32 143Q42 140 40 151" fill="none" stroke="#5d655e" stroke-width="2.8"/>
-      <path fill="#a57442" d="M7 149 20 152 31 160 50 160 66 154 81 150 76 165Q70 176 57 178L44 183 25 178Q13 176 9 167Z"/>
-      <path d="M12 155Q19 152 26 161 30 169 24 172M73 155Q66 155 60 163 57 171 63 172" fill="none" stroke="#d6a46b" stroke-width="3"/>
-      <path fill="#c94839" stroke="#543024" stroke-width="2.8" d="M33 169Q44 158 54 169 44 179 33 169Z"/>
-      <path d="m42 166 3 2" fill="none" stroke="#ff9e76" stroke-width="2"/>
+      <g id="kokiri-hilt" stroke="#19192e" stroke-width="5">
+        <path fill="#97643d" d="M34 176H53L53 228 44 237 33 227Z"/>
+        <path d="m35 186 16-5m-16 14 16-5m-16 14 16-5m-16 14 16-5m-16 14 16-5" fill="none" stroke="#cf9c67" stroke-width="3"/>
+        <path fill="#9397a1" d="M33 220 52 220 57 230 47 239 35 239 28 230Z"/>
+        <path fill="#d4d9d5" stroke="none" d="m33 223 18 0-8 5-11 1Z"/>
+        <path fill="#a57442" d="M7 149 20 152 31 160 50 160 66 154 81 150 76 165Q70 176 57 178L44 183 25 178Q13 176 9 167Z"/>
+        <path d="M12 155Q19 152 26 161 30 169 24 172M73 155Q66 155 60 163 57 171 63 172" fill="none" stroke="#d6a46b" stroke-width="3"/>
+        <path fill="#c94839" stroke="#543024" stroke-width="2.8" d="M33 169Q44 158 54 169 44 179 33 169Z"/>
+        <path d="m42 166 3 2" fill="none" stroke="#ff9e76" stroke-width="2"/>
+      </g>
     </g>
   </defs>
 </svg>

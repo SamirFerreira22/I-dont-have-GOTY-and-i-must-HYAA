@@ -19,7 +19,7 @@
   <use href="#kokiri-sword" transform="translate(79 298) rotate(-20) scale(.63) translate(-44 -236)"/>
   <use href="#deku-shield" transform="translate(23 269) rotate(13 62 110) scale(.54 1.01)"/>
 
-  <g id="link-body" stroke="#19192e" stroke-width="8">
+  <g stroke="#19192e" stroke-width="8">
     <path fill="#33883f" d="M97 597Q90 456 109 391Q122 340 166 317L194 305L240 322Q277 360 289 431L309 599Z"/>
     <path fill="#154f3a" stroke="none" d="M103 593L116 431L206 388L277 440L240 501L286 486L266 535L297 590Z"/>
     <path fill="#ffbc7d" d="M174 270L176 335L248 367L260 295Z"/>
@@ -51,11 +51,13 @@
 
     <g stroke-width="6">
       <path fill="#fffaf0" d="M230 197Q253 168 289 201Q292 237 263 241Q228 242 230 197Z"/>
-      <ellipse cx="266" cy="213" rx="19" ry="26" fill="#249ce4" stroke-width="4"/>
-      <path fill="#65ebff" stroke="none" d="M252 222Q263 236 281 219Q276 238 263 236Q255 235 252 222Z"/>
-      <ellipse cx="270" cy="210" rx="11" ry="19" fill="#101b46" stroke="none"/>
-      <circle cx="261" cy="201" r="6.5" fill="white" stroke="none"/>
-      <circle cx="277" cy="220" r="3.1" fill="white" stroke="none"/>
+      <g id="link-iris" stroke="#19192e">
+        <ellipse cx="266" cy="213" rx="19" ry="26" fill="#249ce4" stroke-width="4"/>
+        <path fill="#65ebff" stroke="none" d="M252 222Q263 236 281 219Q276 238 263 236Q255 235 252 222Z"/>
+        <ellipse cx="270" cy="210" rx="11" ry="19" fill="#101b46" stroke="none"/>
+        <circle cx="261" cy="201" r="6.5" fill="white" stroke="none"/>
+        <circle cx="277" cy="220" r="3.1" fill="white" stroke="none"/>
+      </g>
       <path fill="#fffaf0" d="M307 199Q323 177 334 190Q345 218 328 231Q311 236 307 199Z"/>
       <ellipse cx="326" cy="209" rx="10" ry="20" fill="#2199e3" stroke-width="4"/>
       <ellipse cx="330" cy="206" rx="6.5" ry="15" fill="#101b46" stroke="none"/>

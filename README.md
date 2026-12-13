@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/menu.png" width="800" alt="Título com chamas à esquerda e Link apontando o estilingue à direita, com o palco desfocado ao fundo">
+  <img src="docs/menu.png" width="800" alt="Título em amarelo e laranja à esquerda e Link de frente com o estilingue à direita, com o palco desfocado ao fundo">
 </p>
 
 ## Como jogar
@@ -27,7 +27,7 @@ O jogo funciona offline em navegadores com WebGL 2, no computador ou no celular.
 
 ## Como funciona
 
-No menu, a câmera percorre o palco do Peacock Theater enquanto Link respira sem perder a mira e as letras e chamas do título se movem.
+No menu, a câmera percorre o palco do Peacock Theater enquanto Link respira sem perder a mira e as letras do título flutuam.
 
 Cada acerto vale 100 pontos. No centro dourado, o **HYAA!** vale 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro encerra o combo. O recorde fica salvo no navegador quando o armazenamento local está disponível.
 
