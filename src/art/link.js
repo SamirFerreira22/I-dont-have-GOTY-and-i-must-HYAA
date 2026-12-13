@@ -49,14 +49,16 @@ export function youngLink(canvas) {
     const playWidth = size * 0.66 * 0.56
     const menuWidth = narrow
       ? Math.min(innerWidth * 1.19, innerHeight * 0.69)
-      : Math.min(innerWidth * 0.51, innerHeight * 1.02)
+      : Math.min(innerWidth * 0.51, innerHeight * 0.94)
     const width = playWidth + (menuWidth - playWidth) * menu
     const menuLeft = narrow ? innerWidth * 0.98 - menuWidth * 0.9 : innerWidth * 0.965 - menuWidth
     const left = menuLeft * menu
-    const pose = Math.min(1, Math.max(0, (menu - 0.18) / 0.52))
+    const dip = Math.min(24, innerHeight * 0.04) * 4 * menu * (1 - menu)
+    const pose = Math.min(1, Math.max(0, (menu - 0.24) / 0.44))
     for (const drawing of [svg, menuPose]) {
       drawing.style.width = width + 'px'
       drawing.style.left = left + 'px'
+      drawing.style.bottom = -dip + 'px'
     }
     menuPose.style.opacity = pose
     svg.style.opacity = 1 - pose

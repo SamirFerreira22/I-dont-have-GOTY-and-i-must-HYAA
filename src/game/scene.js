@@ -52,7 +52,6 @@ export async function createScene(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false })
   const world = new T.Scene()
   const camera = new T.PerspectiveCamera(46, 1, 0.1, 150)
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const actor = youngLink(canvas)
   lights(world)
   const stage = theater(world)
@@ -87,12 +86,12 @@ export async function createScene(canvas) {
   resize()
   window.addEventListener('resize', resize)
 
-  function render(delta, menu, elapsed, pointer) {
+  function render(delta, menu, elapsed, pointer, motion) {
     clock += delta
-    stage.animate(reducedMotion.matches && menu ? 0 : clock, menu)
-    const pan = reducedMotion.matches ? 0 : Math.sin(clock * 0.38) * menu
-    camera.position.set(pan * 0.72, 3.6, 12)
-    camera.rotation.set((-5 * Math.PI) / 180 + menu * 0.025, pan * 0.062, 0)
+    stage.animate(!motion && menu ? 0 : clock, menu)
+    const pan = motion ? Math.sin(clock * 0.54) * menu : 0
+    camera.position.set(-pan * 0.44, 3.6 + pan * 0.13, 12)
+    camera.rotation.set((-5 * Math.PI) / 180 + menu * 0.025 + pan * 0.012, pan * 0.094, 0)
 
     smile = Math.max(0, smile - delta)
     recoil = Math.max(0, recoil - delta * 4.5)
