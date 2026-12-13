@@ -27,10 +27,10 @@ main { touch-action: none }
 @keyframes breathe { 50% { transform: translateY(-5px) scaleY(1.019) } }
 @keyframes focus { 50% { transform: translateY(-2px) rotate(-.8deg) } }
 @keyframes steady { 50% { transform: translate(-3px, -3px) rotate(1.3deg) } }
-#navi-badge { display: none }
-#navi.bonus #navi-badge { display: block }
 #navi.bonus > circle:first-child { fill: url(#navi-red) }
-#navi.bonus #wings { fill: #fff2ed; stroke: #ff4a53 }
+#navi.bonus #navi-core { fill: #ff5c64 }
+#navi.bonus #wings { fill: #ffb9ba; stroke: #ff4a53 }
+#navi.bonus > path { fill: #ff959b }
 .symbols { display: none }
 svg { display: block; fill: currentColor }
 button {
@@ -90,8 +90,6 @@ strong { display: block; font-size: calc(var(--unit) * .43); line-height: .99; f
 .actions { display: flex; gap: 12px }
 .round { width: var(--unit); font-size: calc(var(--unit) * .6) }
 .round svg { width: 52%; height: 55% }
-#motion svg { fill: none }
-#motion[aria-pressed=true] .motion-off { display: none }
 #menu {
   z-index: 2;
   display: grid;
@@ -110,7 +108,15 @@ h1 {
   filter: drop-shadow(0 6px 0 #182f444d);
 }
 .title-type { stroke: var(--ink); stroke-width: 20px; paint-order: stroke; filter: drop-shadow(0 8px var(--ink)) }
-.title-shout { stroke-width: 16px; filter: drop-shadow(0 5px #cb5715) drop-shadow(0 6px var(--ink)) }
+.title-shout { stroke-width: 16px; filter: drop-shadow(0 5px #ef5918) drop-shadow(0 6px var(--ink)) drop-shadow(0 0 14px #ff771d65) }
+.title-flame {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: flicker .92s ease-in-out infinite alternate;
+}
+.title-flame:nth-child(2n) { animation-delay: -.47s }
+.title-flame:nth-child(3) { animation-delay: -.68s }
+@keyframes flicker { to { transform: scale(.93, 1.16) skewX(-5deg); opacity: .84 } }
 .floating { animation: float-letter 3.6s ease-in-out infinite }
 .floating:nth-child(2n) { animation-delay: -.7s }
 .floating:nth-child(3) { animation-delay: -1.4s }
@@ -144,7 +150,7 @@ h1 {
   letter-spacing: .02em;
   margin: 26px auto 0;
 }
-main:not([data-mode=menu]) :is(#help, #motion),
+main:not([data-mode=menu]) #help,
 main:is([data-mode=menu], [data-mode=intro]) :is(#pause, #timer, #combo) { display: none }
 #timer, #combo {
   position: absolute;
@@ -254,5 +260,3 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   #hint { font-size: 16px; margin-top: 16px }
   h1 { width: min(54vw, 83vh) }
 }
-[data-motion=off] :is(#game, #menu), [data-motion=off]::after { transition: none }
-[data-motion=off] :is(.floating, .link-breath, .link-menu-head, .link-menu-aim) { animation: none }

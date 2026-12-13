@@ -5,8 +5,7 @@ import { enableSound, tone, feedback } from './ui/feedback.js'
 const $ = (selector) => document.querySelector(selector)
 const main = $('main'),
   canvas = $('#game'),
-  dialog = $('dialog'),
-  motionButton = $('#motion')
+  dialog = $('dialog')
 const pointer = { x: innerWidth / 2, y: innerHeight / 2 }
 const keys = new Set()
 const introDuration = 1.15
@@ -14,18 +13,11 @@ let game,
   round = newRound(),
   mode = 'menu',
   intro = 0,
-  motion = true,
   sound = true,
   best = 0
 try {
   best = Number(localStorage.getItem('hyaa.record')) || 0
-  motion = localStorage.getItem('hyaa.motion') !== 'off'
 } catch {}
-
-function syncMotion() {
-  main.dataset.motion = motion ? 'on' : 'off'
-  motionButton.ariaPressed = String(motion)
-}
 
 function hud() {
   const menu = mode === 'menu'
@@ -53,7 +45,7 @@ function screen(next) {
 }
 
 function start() {
-  const animate = mode === 'menu' && motion
+  const animate = mode === 'menu'
   if (sound) {
     enableSound()
     tone([392, 523, 784])
@@ -63,7 +55,7 @@ function start() {
   intro = 0
   move(innerWidth / 2, innerHeight / 2)
   screen(animate ? 'intro' : 'play')
-  game.render(0, Number(animate), 0, pointer, motion)
+  game.render(0, Number(animate), 0, pointer)
 }
 
 function showDialog(next) {
@@ -124,13 +116,6 @@ $('#audio').onclick = () => {
   }
 }
 $('#help').onclick = () => showDialog('help')
-motionButton.onclick = () => {
-  motion = !motion
-  syncMotion()
-  try {
-    localStorage.setItem('hyaa.motion', main.dataset.motion)
-  } catch {}
-}
 $('#pause').onclick = () => showDialog('pause')
 $('#start').onclick = start
 $('#continue').onclick = () => {
@@ -195,11 +180,10 @@ function frame(now) {
   const progress = intro / introDuration
   const menu = mode === 'menu' ? 1 : mode === 'intro' ? 1 - progress ** 2 * (3 - 2 * progress) : 0
   const animate = mode === 'play' || mode === 'menu' || mode === 'intro'
-  game.render(animate ? delta : 0, menu, round.targetTime, pointer, motion)
+  game.render(animate ? delta : 0, menu, round.targetTime, pointer)
   requestAnimationFrame(frame)
 }
 
-syncMotion()
 hud()
 try {
   game = await createScene(canvas)

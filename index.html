@@ -31,7 +31,6 @@
       <path d="M2 11h6l8-7h2v24h-2l-8-7H2z"/>
       <path d="m22 12 8 8m-8 0 8-8" stroke="currentColor" stroke-width="3.4"/>
     </symbol>
-    <symbol id="star" viewBox="0 0 32 40"><path d="M16 0Q18 18 32 20Q18 22 16 40Q14 22 0 20Q14 18 16 0"/></symbol>
   </svg>
   <main data-mode="menu">
     <canvas id="game" aria-label="Peacock Theater, palco do minigame de estilingue com Link"></canvas>
@@ -44,11 +43,6 @@
       <div id="timer">1:00</div>
       <div class="actions">
         <button id="help" class="round" aria-label="Como jogar">?</button>
-        <button id="motion" class="round" aria-label="Animações do menu" aria-pressed="true" title="Animações do menu">
-          <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 16H9L13 7 19 25 23 16H29"/><path class="motion-off" d="m5 5 22 22"/>
-          </svg>
-        </button>
         <button id="audio" class="round" aria-label="Desativar som"><svg><use href="#sound"/></svg></button>
         <button id="pause" class="round" aria-label="Pausar"><svg viewBox="0 0 32 32"><path d="M6 4h7v24H6zm13 0h7v24h-7z"/></svg></button>
       </div>
@@ -63,6 +57,13 @@
             <linearGradient id="amber" x2="0" y2="1">
               <stop stop-color="#fff37f"/><stop offset=".36" stop-color="#ffd631"/><stop offset=".58" stop-color="#ffbe14"/><stop offset="1" stop-color="#ff7906"/>
             </linearGradient>
+            <linearGradient id="fire" x2="0" y2="1">
+              <stop stop-color="#fff38f"/><stop offset=".27" stop-color="#ffdb36"/><stop offset=".61" stop-color="#ff9917"/><stop offset="1" stop-color="#ff4f0d"/>
+            </linearGradient>
+            <symbol id="flame" viewBox="0 0 44 62">
+              <path fill="url(#fire)" stroke="#382036" stroke-width="4" stroke-linejoin="round" d="M22 60C5 60 1 48 5 37c2-6 7-10 8-17 4 4 6 8 5 13 9-8 11-19 8-31 10 8 15 20 13 29-1 5-2 6-1 11 3-3 4-6 4-9 5 15-5 27-20 27Z"/>
+              <path fill="#ffeb6b" d="M21 57c-7-2-10-8-6-15 1 4 3 6 5 6 0-7 6-11 8-18 2 9 8 12 6 19-1 5-5 8-13 8Z"/>
+            </symbol>
           </defs>
           <g transform="translate(21 15) skewX(-9) rotate(-3 340 155)" stroke-linejoin="round">
             <path fill="#ffcd21" stroke="#17263a" stroke-width="8" d="m192 112-116 4 35 10-6 8 87-6zm297 0 116 4-35 10 6 8-87-6z"/>
@@ -70,7 +71,7 @@
               <text class="floating" x="340" y="82" textLength="582" lengthAdjust="spacingAndGlyphs">I DON'T HAVE <tspan fill="url(#amber)">GOTY</tspan></text>
               <text class="floating" x="340" y="138" font-size="49" letter-spacing="3">AND I MUST</text>
             </g>
-            <g class="title-type title-shout" fill="url(#amber)" font-size="176">
+            <g class="title-type title-shout" fill="url(#fire)" font-size="176">
               <text class="floating" x="158" y="270">H</text>
               <text class="floating" x="268" y="270">Y</text>
               <text class="floating" x="375" y="270">A</text>
@@ -78,11 +79,11 @@
               <text class="floating" x="567" y="270">!</text>
             </g>
           </g>
-          <g fill="#ffda25" stroke="#17263a" stroke-width="9" paint-order="stroke">
-            <use href="#star" x="40" y="157" width="43" height="52"/>
-            <use href="#star" x="69" y="213" width="22" height="28"/>
-            <use href="#star" x="588" y="163" width="42" height="63"/>
-            <use href="#star" x="624" y="124" width="24" height="30"/>
+          <g>
+            <use class="title-flame" href="#flame" x="31" y="151" width="53" height="75"/>
+            <use class="title-flame" href="#flame" x="70" y="219" width="25" height="36"/>
+            <use class="title-flame" href="#flame" x="589" y="156" width="48" height="69"/>
+            <use class="title-flame" href="#flame" x="627" y="122" width="25" height="36"/>
           </g>
         </svg>
       </h1>

@@ -86,10 +86,10 @@ export async function createScene(canvas) {
   resize()
   window.addEventListener('resize', resize)
 
-  function render(delta, menu, elapsed, pointer, motion) {
+  function render(delta, menu, elapsed, pointer) {
     clock += delta
-    stage.animate(!motion && menu ? 0 : clock, menu)
-    const pan = motion ? Math.sin(clock * 0.54) * menu : 0
+    stage.animate(clock)
+    const pan = Math.sin(clock * 0.54) * menu
     camera.position.set(-pan * 0.44, 3.6 + pan * 0.13, 12)
     camera.rotation.set((-5 * Math.PI) / 180 + menu * 0.025 + pan * 0.012, pan * 0.094, 0)
 

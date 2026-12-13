@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/menu.png" width="800" alt="Título do jogo à esquerda e Link apontando o estilingue à direita, com o palco desfocado ao fundo">
+  <img src="docs/menu.png" width="800" alt="Título com chamas à esquerda e Link apontando o estilingue à direita, com o palco desfocado ao fundo">
 </p>
 
 ## Como jogar
@@ -27,7 +27,7 @@ O jogo funciona offline em navegadores com WebGL 2, no computador ou no celular.
 
 ## Como funciona
 
-No menu, a câmera percorre o palco do Peacock Theater enquanto Link respira sem perder a mira e as letras do título flutuam. Use o botão **Animações do menu** para pausar esses movimentos e começar a partida sem a transição. O navegador guarda a escolha quando o armazenamento local está disponível.
+No menu, a câmera percorre o palco do Peacock Theater enquanto Link respira sem perder a mira e as letras e chamas do título se movem.
 
 Cada acerto vale 100 pontos. No centro dourado, o **HYAA!** vale 200. A cada três acertos seguidos, o multiplicador sobe um nível, até 5×. Um erro encerra o combo. O recorde fica salvo no navegador quando o armazenamento local está disponível.
 
@@ -36,7 +36,7 @@ Os alvos aparecem em fileiras ou combinam movimentos diferentes. Cada acerto com
 Cada aparição elegível tem 25% de chance de receber o bônus. Navi acompanha um alvo por vez e Link sorri quando você o acerta.
 
 <p align="center">
-  <img src="docs/bonus.png" width="800" alt="Navi vermelha com a marca de 3× sobre o alvo de Jason durante uma partida">
+  <img src="docs/bonus.png" width="800" alt="Navi vermelha sobre um dos alvos durante uma partida">
 </p>
 
 ## Desenvolvimento
@@ -76,4 +76,4 @@ Abra o endereço exibido no terminal. Para conferir a versão compilada, use `np
 
 Projeto de portfólio gratuito, educacional e sem fins lucrativos. O resultado da premiação faz parte da piada. A inspiração vem do minigame de tiro ao alvo de *The Legend of Zelda: Ocarina of Time* e da rivalidade imaginária com *Grand Theft Auto VI*. As franquias pertencem aos respectivos titulares. Este projeto é independente.
 
-Link, Navi e o escudo Deku pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. As ilustrações dos personagens e do troféu do The Game Awards foram reinterpretadas a partir das referências fornecidas para o projeto. A [pose de Link no menu](src/art/link-menu.svg) é uma ilustração original para o projeto, baseada no esboço e na referência visual fornecidos pelo responsável. O cenário é uma versão estilizada do [Peacock Theater](https://www.peacocktheater.com/), em Los Angeles.
+Link, Navi, o escudo Deku e a espada Kokiri pertencem à Nintendo. Lucia e Jason pertencem à Rockstar Games. As ilustrações dos personagens e do troféu do The Game Awards foram reinterpretadas a partir das referências fornecidas para o projeto. A [pose do menu](src/art/link-menu.svg) usa a arte do [Link da partida](src/art/link.svg). O [escudo e a espada](src/art/link-gear.svg) foram desenhados a partir das referências fornecidas pelo responsável. O cenário é uma versão estilizada do [Peacock Theater](https://www.peacocktheater.com/), em Los Angeles.

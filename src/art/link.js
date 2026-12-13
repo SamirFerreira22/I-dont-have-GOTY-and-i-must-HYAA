@@ -1,8 +1,9 @@
 import drawing from './link.svg?raw'
 import menuDrawing from './link-menu.svg?raw'
+import gear from './link-gear.svg?raw'
 
 export function youngLink(canvas) {
-  canvas.insertAdjacentHTML('afterend', drawing + menuDrawing)
+  canvas.insertAdjacentHTML('afterend', drawing + menuDrawing + gear)
   const svg = canvas.nextElementSibling
   const menuPose = svg.nextElementSibling
   const head = svg.querySelector('#link-head')
@@ -48,10 +49,10 @@ export function youngLink(canvas) {
       : Math.min(innerHeight * 1.1, innerWidth * 0.64)
     const playWidth = size * 0.66 * 0.56
     const menuWidth = narrow
-      ? Math.min(innerWidth * 1.19, innerHeight * 0.69)
+      ? Math.min(innerWidth * 1.03, innerHeight * 0.69)
       : Math.min(innerWidth * 0.51, innerHeight * 0.94)
     const width = playWidth + (menuWidth - playWidth) * menu
-    const menuLeft = narrow ? innerWidth * 0.98 - menuWidth * 0.9 : innerWidth * 0.965 - menuWidth
+    const menuLeft = narrow ? innerWidth * 0.98 - menuWidth * 0.98 : innerWidth * 0.965 - menuWidth
     const left = menuLeft * menu
     const dip = Math.min(24, innerHeight * 0.04) * 4 * menu * (1 - menu)
     const pose = Math.min(1, Math.max(0, (menu - 0.24) / 0.44))
@@ -62,6 +63,12 @@ export function youngLink(canvas) {
     }
     menuPose.style.opacity = pose
     svg.style.opacity = 1 - pose
+
+    const grin = menu ? 0 : Math.min(1, (1 - smile) * 8, smile * 5)
+    brows.setAttribute('transform', `translate(0 ${-8 * grin})`)
+    mouth.setAttribute('d', `M263 ${271 - 13 * grin}Q281 ${254 + 22 * grin} 306 ${265 - 5 * grin}`)
+    head.setAttribute('transform', `translate(0 ${Math.sin(time * 2) * 3 - aim * 6})`)
+
     if (menu === 1) {
       following = from = current = undefined
       navi.classList.remove('bonus')
@@ -69,13 +76,8 @@ export function youngLink(canvas) {
     }
     const scale = width / 560
 
-    const grin = Math.min(1, (1 - smile) * 8, smile * 5)
-    brows.setAttribute('transform', `translate(0 ${-8 * grin})`)
-    mouth.setAttribute('d', `M263 ${271 - 13 * grin}Q281 ${254 + 22 * grin} 306 ${265 - 5 * grin}`)
-
     const x = -shot * 8
     const y = 2 * Math.cos(time * 2) - aim * 23
-    head.setAttribute('transform', `translate(0 ${Math.sin(time * 2) * 3 - aim * 6})`)
     arms.setAttribute('transform', `translate(${x} ${y})`)
     elastic.setAttribute('d', `M420 164 L${305 + shot * 168} ${298 - shot * 116} L526 200`)
     fly(time, scale, mark)
