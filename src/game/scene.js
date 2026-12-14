@@ -39,7 +39,7 @@ function target(material) {
   shadow.rotation.x = -Math.PI / 2
   shadow.position.set(0.17, 0.054, -0.12)
   model.add(bake(base), panel, shadow)
-  return { model, panel, post }
+  return { model, panel, post, material }
 }
 
 function lights(scene) {
@@ -52,6 +52,8 @@ export async function createScene(canvas) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: false })
   const world = new T.Scene()
   const camera = new T.PerspectiveCamera(46, 1, 0.1, 150)
+  camera.position.set(0, 3.6, 12)
+  camera.rotation.x = (-5 * Math.PI) / 180
   const actor = youngLink(canvas)
   lights(world)
   const stage = theater(world)
@@ -89,31 +91,38 @@ export async function createScene(canvas) {
   function render(delta, menu, elapsed, pointer) {
     clock += delta
     stage.animate(clock)
-    const pan = Math.sin(clock * 0.54) * menu
-    camera.position.set(-pan * 0.44, 3.6 + pan * 0.13, 12)
-    camera.rotation.set((-5 * Math.PI) / 180 + menu * 0.025 + pan * 0.012, pan * 0.094, 0)
+    const narrow = aspect <= 1
 
-    smile = Math.max(0, smile - delta)
+    smile = menu ? 0 : Math.max(0, smile - delta)
     recoil = Math.max(0, recoil - delta * 4.5)
     aim = T.MathUtils.lerp(aim, menu ? 0 : 1 - (pointer.y / innerHeight) * 2, Math.min(1, delta * 14))
+    const positions = narrow ? [0.19, 0.5, 0.81] : [0.429, 0.612, 0.795]
     const active = menu ? [] : spawns.filter((s) => s.start <= elapsed && elapsed < s.end)
     let marked
     targets.forEach((target, i) => {
       const { model, panel, post } = target
       const spawn = active[i]
       const sinceHit = clock - (spawn?.hitAt ?? Infinity)
-      model.visible = !!spawn && sinceHit < 0.17
+      model.visible = menu || (!!spawn && sinceHit < 0.17)
       target.live = false
       if (!model.visible) return
-      const { x, z, lift } = position(spawn, elapsed)
+      const far = i === 1
+      const { x, z, lift } = menu
+        ? { x: positions[i], z: far ? -6.7 : -0.6, lift: 0 }
+        : position(spawn, elapsed)
       model.position.set((x - 0.5) * Math.min(aspect, 2.1) * (12 - z) * 0.849, 0, z)
-      const size = 0.34 * Math.sqrt(12 - z)
+      const size = menu ? (narrow ? (far ? 1.72 : 1.13) : 0.66) : 0.34 * Math.sqrt(12 - z)
       model.scale.setScalar(Math.min(1, aspect * size))
       const rise = innerHeight < 520 ? lift * 0.55 : lift
       post.scale.y = 0.45 + rise
       post.position.y = 0.44 + post.scale.y / 2
       panel.position.y = 0.8 + rise
-      panel.rotation.z = Math.sin(clock * 1.9 + spawn.index) * 0.035
+      panel.rotation.z = Math.sin(clock * 1.9 + (spawn?.index ?? i)) * 0.035
+      if (menu) {
+        panel.rotation.x = 0
+        panel.material = target.material
+        return
+      }
 
       panel.material = faces[(spawn.index + Number(spawn.reverse)) % 2]
       const edge = Math.min(elapsed - spawn.start, spawn.end - elapsed)
