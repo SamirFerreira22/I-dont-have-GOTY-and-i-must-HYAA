@@ -1,8 +1,7 @@
 import drawing from './link.svg?raw'
-import gear from './link-gear.svg?raw'
 
 export function youngLink(canvas) {
-  canvas.insertAdjacentHTML('afterend', drawing + gear)
+  canvas.insertAdjacentHTML('afterend', drawing)
   const svg = canvas.nextElementSibling
   const head = svg.querySelector('#link-head')
   const brows = svg.querySelector('#link-brows')
