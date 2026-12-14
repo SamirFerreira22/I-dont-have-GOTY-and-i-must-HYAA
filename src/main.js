@@ -8,11 +8,9 @@ const main = $('main'),
   dialog = $('dialog')
 const pointer = { x: innerWidth / 2, y: innerHeight / 2 }
 const keys = new Set()
-const introDuration = 1.15
 let game,
   round = newRound(),
   mode = 'menu',
-  intro = 0,
   sound = true,
   best = 0
 try {
@@ -32,30 +30,24 @@ function hud() {
 function screen(next) {
   mode = next
   main.dataset.mode = mode
-  $('#menu').inert = mode !== 'menu'
   keys.clear()
   $('#aim').hidden = mode !== 'play' || matchMedia('(pointer: coarse)').matches
   if (dialog.open) dialog.close()
-  if (mode === 'play' || mode === 'intro') canvas.focus()
-  if (mode === 'menu') {
-    round = newRound()
-    $('#start').focus()
-  }
+  if (mode === 'play') canvas.focus()
+  if (mode === 'menu') round = newRound()
   hud()
 }
 
 function start() {
-  const animate = mode === 'menu'
   if (sound) {
     enableSound()
     tone([392, 523, 784])
   }
   round = newRound()
   game.start()
-  intro = 0
+  screen('play')
   move(innerWidth / 2, innerHeight / 2)
-  screen(animate ? 'intro' : 'play')
-  game.render(0, Number(animate), 0, pointer)
+  game.render(0, false, 0, pointer)
 }
 
 function showDialog(next) {
@@ -162,10 +154,7 @@ let previous
 function frame(now) {
   const delta = previous ? (now - previous) / 1000 : 0
   previous = now
-  if (mode === 'intro') {
-    if (!document.hidden) intro += Math.min(delta, 0.1)
-    if (intro >= introDuration) screen('play')
-  } else if (mode === 'play') {
+  if (mode === 'play') {
     const step = delta * innerHeight * 0.8
     if (keys.size)
       move(
@@ -177,10 +166,7 @@ function frame(now) {
     if (Math.ceil(round.time) !== seconds) hud()
     if (!round.time) showDialog('end')
   }
-  const progress = intro / introDuration
-  const menu = mode === 'menu' ? 1 : mode === 'intro' ? 1 - progress ** 2 * (3 - 2 * progress) : 0
-  const animate = mode === 'play' || mode === 'menu' || mode === 'intro'
-  game.render(animate ? delta : 0, menu, round.targetTime, pointer)
+  game.render(mode === 'play' || mode === 'menu' ? delta : 0, mode === 'menu', round.targetTime, pointer)
   requestAnimationFrame(frame)
 }
 
