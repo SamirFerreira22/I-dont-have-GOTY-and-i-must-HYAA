@@ -39,10 +39,11 @@ export function feedback(origin, x, y, points, center, bonus) {
   trail.style.width = Math.hypot(dx, dy) + 'px'
   trail.style.rotate = Math.atan2(dy, dx) + 'rad'
   if (!points) return
-  const label = effect(bonus ? 'pop bonus' : 'pop', x, y)
-  label.textContent = (bonus ? 'BÔNUS! ' : center ? 'HYAA! ' : '') + '+' + points
+  const label = effect(points < 0 ? 'pop miss' : bonus ? 'pop bonus' : 'pop', x, y)
+  label.textContent = points < 0 ? points : (bonus ? 'BÔNUS! ' : center ? 'HYAA! ' : '') + '+' + points
   const padding = label.offsetWidth * 0.66
   label.style.left = Math.max(padding, Math.min(innerWidth - padding, x)) + 'px'
+  if (points < 0) return
   for (let i = 0; i < 12; i++) {
     const spark = effect('spark', x, y)
     spark.style.setProperty('--dx', Math.sin((i * Math.PI) / 6) * 95 + 'px')
