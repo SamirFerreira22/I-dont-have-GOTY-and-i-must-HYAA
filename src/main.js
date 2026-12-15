@@ -21,7 +21,7 @@ function hud() {
   const menu = mode === 'menu'
   $('#label').textContent = menu ? 'Recorde' : 'Pontos'
   $('#points').textContent = (menu ? best : round.score).toLocaleString('pt-BR')
-  $('#combo').textContent = round.multiplier > 1 ? 'Combo ' + round.multiplier + '×' : ''
+  $('#combo').textContent = round.streak ? `Combo ${round.streak} · ${round.multiplier}×` : ''
   const seconds = Math.ceil(round.time)
   $('#timer').textContent = seconds === 60 ? '1:00' : '0:' + String(seconds).padStart(2, '0')
   $('#timer').classList.toggle('low', seconds <= 10)
@@ -93,7 +93,7 @@ function fire() {
   feedback(game.origin, x, y, points, zone === 'center', bonus)
   if (sound) {
     if (bonus) tone([784, 988, 1175, 1568])
-    else tone(zone === 'center' ? [659, 880, 1319] : points ? [523, 784] : [160, 95])
+    else tone(zone === 'center' ? [659, 880, 1319] : zone ? [523, 784] : [160, 95])
   }
   hud()
 }
