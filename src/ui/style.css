@@ -18,10 +18,10 @@ main, #game, #effects, #menu { position: absolute; inset: 0; overflow: hidden }
 main { touch-action: none }
 #young-link { position: absolute; bottom: 0; left: 0; width: 0; overflow: visible; pointer-events: none }
 [data-mode=menu] #young-link { z-index: 1 }
-#navi-badge { display: none }
-#navi.bonus #navi-badge { display: block }
 #navi.bonus > circle:first-child { fill: url(#navi-red) }
-#navi.bonus #wings { fill: #fff2ed; stroke: #ff4a53 }
+#navi.bonus #navi-core { fill: #ff5c64 }
+#navi.bonus #wings { fill: #ffb9ba; stroke: #ff4a53 }
+#navi.bonus > path { fill: #ff959b }
 .symbols { display: none }
 svg { display: block; fill: currentColor }
 button {
@@ -153,6 +153,7 @@ main[data-mode=menu] :is(#pause,#timer,#combo) { display: none }
 .pop, .spark, .trail { position: absolute; margin: 0; translate: -50% -50% }
 .pop { color: #ffdf39; font-size: clamp(22px,min(4.5vh,7vw),52px); white-space: nowrap; animation: pop .72s ease-out forwards }
 .pop.bonus { color: #fff4be; -webkit-text-stroke-color: #be0729 }
+.pop.miss { color: #ff8a95 }
 .spark { background: #ffec67; width: 10px; height: 16px; animation: burst .44s forwards }
 .trail {
   height: 10px;
@@ -218,7 +219,7 @@ dialog .primary { margin: 24px 0 12px; font-size: 26px; width: 90%; height: 63px
   dialog .primary { height: 44px; margin: 12px 0 8px }
   header { --unit: 40px; top: 10px }
   #combo { top: 60px }
-  @media (min-width: 620px) { #combo { top: 18px; left: calc(2.6vw + 122px) } }
+  @media (min-width: 760px) { #combo { top: 18px; left: calc(2.6vw + 122px) } }
   .badge { padding: 0 12px 0 6px; gap: 4px }
   .primary { width: 170px; height: 48px; font-size: 25px }
   #hint { font-size: 16px; margin-top: 16px }

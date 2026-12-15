@@ -138,12 +138,7 @@
       <path d="M-9 0Q-66-33-48-51Q-30-62-9 0M9 0Q66-33 48-51Q30-62 9 0"/>
       <path d="M-9 3Q-41 7-34 24Q-24 32-9 3M9 3Q41 7 34 24Q24 32 9 3"/>
     </g>
-    <circle r="19" fill="#fff"/>
-    <g id="navi-badge">
-      <circle r="26" stroke="#74112b" stroke-width="8"/>
-      <circle r="26" fill="#f41b32" stroke="#fff4c0" stroke-width="3"/>
-      <text font-size="30" text-anchor="middle" y="10" fill="white">3×</text>
-    </g>
+    <circle id="navi-core" r="19" fill="#fff"/>
     <path fill="#fff" d="M-47 22L-44 31L-36 34L-44 37L-47 46L-50 37L-58 34L-50 31ZM47-8L50 0L56 2L50 5L47 12L44 5L38 2L44 0Z"/>
   </g>
 </svg>

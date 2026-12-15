@@ -55,31 +55,6 @@ function screen(ctx, h) {
   }
 }
 
-function awards(ctx, h) {
-  const y = h / 2 + 101
-  const gold = ctx.createLinearGradient(0, y - 207, 0, y + 4)
-  gold.addColorStop(0, '#fffbd2')
-  gold.addColorStop(0.38, '#ffcf48')
-  gold.addColorStop(0.49, '#fff0a2')
-  gold.addColorStop(0.53, '#d97b08')
-  gold.addColorStop(0.88, '#ffc432')
-  gold.addColorStop(1, '#fff0a0')
-  ctx.textAlign = 'center'
-  ctx.font = '900 290px Arial, sans-serif'
-  ctx.lineJoin = 'round'
-  ctx.strokeStyle = '#210e31'
-  ctx.lineWidth = 30
-  ctx.strokeText('GOTY', 500, y + 7)
-  ctx.strokeStyle = '#9f4809'
-  ctx.lineWidth = 12
-  ctx.strokeText('GOTY', 500, y + 9)
-  ctx.strokeStyle = '#fff2b0'
-  ctx.lineWidth = 5
-  ctx.strokeText('GOTY', 500, y)
-  ctx.fillStyle = gold
-  ctx.fillText('GOTY', 500, y)
-}
-
 function floor(ctx, h) {
   ctx.fillStyle = '#10102e'
   ctx.fillRect(0, 0, 1000, h)
@@ -179,8 +154,6 @@ export function theater(scene) {
     strip = 0xffbb50
   panel(group, 50, 32, 0, -0.01, -5, floor).rotation.x = -Math.PI / 2
   panel(group, 23.6, 10.4, 0, 6.2, -17.5, screen)
-  const title = panel(group, 9.6, 4.4, 0, 8.6, -17.43, awards)
-  title.material.transparent = true
   for (let i = 0; i < 5; i++) {
     const y = i * 0.28,
       z = -11.5 - i * 1.15
@@ -231,11 +204,7 @@ export function theater(scene) {
   }
   group.add(bake(hall))
   const beams = lights(group)
-  group.animate = (time, menu) => {
-    title.visible = !menu
-    const compact = innerHeight < 600
-    const width = Math.min(1.7 * group.scale.x, compact ? 1.18 : 1.4, 2.25 * innerWidth / innerHeight)
-    title.scale.set(width / group.scale.x, compact ? 0.92 : 1.24, 1)
+  group.animate = (time) => {
     beams.forEach((beam, i) => {
       beam.rotation.z = beam.userData.tilt + Math.sin(time * 0.74 + i) * 0.14
     })

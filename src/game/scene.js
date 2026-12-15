@@ -90,7 +90,7 @@ export async function createScene(canvas) {
 
   function render(delta, menu, elapsed, pointer) {
     clock += delta
-    stage.animate(clock, menu)
+    stage.animate(clock)
     const narrow = aspect <= 1
 
     smile = menu ? 0 : Math.max(0, smile - delta)
