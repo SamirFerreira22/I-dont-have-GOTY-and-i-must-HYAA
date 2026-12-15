@@ -40,12 +40,13 @@ test('o multiplicador tem limite e um erro desconta pontos e interrompe o combo'
   assert.equal(round.hits, 19)
 })
 
-test('cada erro desconta pontos mesmo com placar zero ou negativo', () => {
+test('um erro desconta somente os pontos disponíveis até o mínimo de zero', () => {
   const round = newRound()
-  assert.equal(shoot(round), -50)
-  assert.equal(round.score, -50)
-  assert.equal(shoot(round), -50)
-  assert.equal(round.score, -100)
+  round.score = 25
+  assert.equal(shoot(round), -25)
+  assert.equal(round.score, 0)
+  assert.equal(shoot(round), 0)
+  assert.equal(round.score, 0)
   assert.equal(round.shots, 2)
   assert.equal(round.hits, 0)
 })

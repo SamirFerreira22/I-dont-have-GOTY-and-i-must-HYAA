@@ -18,8 +18,9 @@ export function shoot(round, hit, bonus = false) {
   round.streak = hit ? round.streak + 1 : 0
   round.multiplier = Math.min(5, 1 + Math.floor(round.streak / 3))
   if (!hit) {
-    round.score -= missPenalty
-    return -missPenalty
+    const previousScore = round.score
+    round.score = Math.max(0, previousScore - missPenalty)
+    return round.score - previousScore
   }
   round.hits++
   const precision = hit === 'center' ? 2 : 1

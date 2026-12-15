@@ -21,7 +21,7 @@ function hud() {
   const menu = mode === 'menu'
   $('#label').textContent = menu ? 'Recorde' : 'Pontos'
   $('#points').textContent = (menu ? best : round.score).toLocaleString('pt-BR')
-  $('#combo').textContent = round.streak ? `Combo ${round.streak} · ${round.multiplier}×` : ''
+  $('#combo').textContent = round.streak ? `Combo ${round.streak}` : ''
   const seconds = Math.ceil(round.time)
   $('#timer').textContent = seconds === 60 ? '1:00' : '0:' + String(seconds).padStart(2, '0')
   $('#timer').classList.toggle('low', seconds <= 10)
