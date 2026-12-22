@@ -59,6 +59,10 @@ npm run build
 
 A compilação gera `dist/index.html` com as ilustrações, os sons, as fontes e as licenças incorporados.
 
+### Cloudflare Workers
+
+Com as dependências instaladas, `npx wrangler deploy` executa a compilação definida no [wrangler.jsonc](wrangler.jsonc) e publica `public/index.html`. O HTML é gerado a cada deploy a partir do código-fonte.
+
 ### Prévia e testes
 
 Com as dependências instaladas, execute os testes e inicie o servidor de desenvolvimento.

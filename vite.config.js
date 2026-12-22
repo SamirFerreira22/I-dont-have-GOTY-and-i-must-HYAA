@@ -6,6 +6,7 @@ const credits = ['three', '@fontsource/lilita-one', '@fontsource/nunito-sans']
   .join('\n\n')
 
 export default {
+  publicDir: false,
   plugins: [
     viteSingleFile(),
     {
